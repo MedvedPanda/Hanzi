@@ -72,6 +72,10 @@
 @media(max-width:380px){#menuBox{padding:12px}.pair button{font-size:12px}.menuChoice[lang=zh-Hans]{font-size:20px}}
 .again{width:100%;margin-top:14px;color:var(--blue)}
 .appHeading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(6px,2vw,10px);align-items:center}
+#reloadHanzi{display:block;background:transparent;border:0;min-height:44px;padding:0!important;font:inherit;font-size:inherit!important;text-align:left;line-height:1.25}
+#reloadHanzi .brandMark{display:inline-flex;align-items:center;gap:5px}
+#reloadHanzi svg{width:12px;height:12px;opacity:.8;flex:none}
+#reloadHanzi small{display:block;font-weight:400;letter-spacing:normal;margin-top:3px;line-height:1.35}
 .appHeading #practice{min-height:44px;padding:0 2px;background:transparent;border:0;color:var(--blue);font-weight:600;white-space:nowrap}
 @media(hover:hover){.appHeading #practice:hover{text-decoration:underline;text-underline-offset:3px}}
 #voicePicker{display:flex;align-items:center;gap:2px;color:var(--muted)}
@@ -113,7 +117,7 @@
 #front [data-concealed=true] #speak .recallHidden{bottom:18px}
 #front.testing .recallToggle{pointer-events:none}
 #front.testing .recallToggle>svg{visibility:hidden}
-</style></head><body><main><header class="appHeading"><div><h1><span>Hanzi</span></h1><small>Китайская пропись</small></div><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div><button id="practice">Тест тонов</button></header><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="coffee">Кофейня</button></div><div id="coffeeTabs" hidden>
+</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark">Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div><button id="practice">Тест тонов</button></header><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="coffee">Кофейня</button></div><div id="coffeeTabs" hidden>
   <button id="coffeeWords" aria-pressed="true">Слова · 20</button>
   <button id="coffeeMenu" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h14v6a7 7 0 0 1-7 7h0a7 7 0 0 1-7-7ZM17 9h2a3 3 0 0 1 0 6h-2M6 3h1m3 0h1m3 0h1" stroke-linecap="round"/></svg>Чтение меню</button>
 </div>
@@ -730,6 +734,17 @@ $("findMeaning").onclick=()=>direction(true);
 
 renderMode();
 const lesson=params.get("lesson");
-select(lesson==="coffee"?"coffee":["1","2","3","4"].includes(lesson)?"lesson"+lesson:"lesson1");
+select(["coffee","keys","numbers","all"].includes(lesson)?lesson:["1","2","3","4"].includes(lesson)?"lesson"+lesson:"lesson1");
 if(lesson==="coffee"&&params.get("mode")==="menu")switchPane(true);
+
+$("reloadHanzi").onclick=()=>{
+ const url=new URL(location.href);
+ url.searchParams.set("lesson",currentSet.replace(/^lesson/,""));
+ if(reading)url.searchParams.set("mode","menu");
+ else if(mode==="memory")url.searchParams.set("mode","memory");
+ else url.searchParams.delete("mode");
+ // A fresh URL also works when launched from the Home Screen without Safari controls.
+ url.searchParams.set("refresh",Date.now().toString(36));
+ location.replace(url.href);
+};
 </script></body></html>
