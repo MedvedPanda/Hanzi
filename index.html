@@ -72,16 +72,17 @@
 @media(max-width:380px){#menuBox{padding:12px}.pair button{font-size:12px}.menuChoice[lang=zh-Hans]{font-size:20px}}
 .again{width:100%;margin-top:14px;color:var(--blue)}
 .appHeading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(6px,2vw,10px);align-items:center}
-.appHeading #practice{white-space:nowrap}
-#voicePicker{display:grid;justify-items:center;color:var(--muted)}
-#voiceLabel{font-size:11px;line-height:1.1}
+.appHeading #practice{min-height:44px;padding:0 2px;background:transparent;border:0;color:var(--blue);font-weight:600;white-space:nowrap}
+@media(hover:hover){.appHeading #practice:hover{text-decoration:underline;text-underline-offset:3px}}
+#voicePicker{display:flex;align-items:center;gap:2px;color:var(--muted)}
+#voiceLabel{font-size:12px;line-height:1.3;font-weight:600;color:#bac3cf;white-space:nowrap}
 .voiceOptions{display:flex}
 #voicePicker button{width:42px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;padding:0;color:var(--muted)}
 .voiceGlyph{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
 .voiceGlyph svg{width:18px;height:18px}
 #voicePicker button[aria-pressed=true]{color:var(--blue)}
 #voicePicker button[aria-pressed=true] .voiceGlyph{background:#233149}
-@media(max-width:360px){.appHeading small{font-size:11px}}
+@media(max-width:360px){.appHeading small{font-size:11px}.appHeading #voiceLabel{font-size:11px}#voicePicker button{width:36px}}
 
 .recallGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
 .recallTile{min-width:0;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;background:#191c20;overflow:hidden}
