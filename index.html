@@ -3,6 +3,7 @@
 .stat{min-height:22px}
 .strictSlot{min-height:44px}
 #strict{margin:0;padding:0 4px;border:0;background:none;color:var(--muted);font-size:12px}
+#modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 #strict::after{content:"";display:inline-block;vertical-align:middle;width:32px;height:18px;margin-left:7px;border-radius:12px;background:radial-gradient(circle at 9px center,#f1f3f5 6px,transparent 7px),#535f70}
 #strict[aria-checked="true"]{color:var(--blue)}
 #strict[aria-checked="true"]::after{background:radial-gradient(circle at 23px center,#102039 6px,transparent 7px),var(--blue)}
@@ -253,7 +254,7 @@
 <div id="toneTargets" role="group" aria-label="Выбрать слог для исправления" hidden></div>
 <div id="digits" role="group" aria-label="Выбрать тон текущего слога" hidden><button type="button" data-digit="1" aria-label="Ровный тон">¯</button><button type="button" data-digit="2" aria-label="Восходящий тон">ˊ</button><button type="button" data-digit="3" aria-label="Нисходяще-восходящий тон">ˇ</button><button type="button" data-digit="4" aria-label="Нисходящий тон">ˋ</button><button type="button" data-digit="5" aria-label="Нейтральный тон">·</button></div>
 <div class="actions"><button type="button" id="reveal">Ответ</button><button type="submit" class="primary" id="checkTone">Проверить</button><button type="button" id="skip">Далее →</button></div></form>
-<div id="writing"><div class="row stat"><span id="counter">Загрузка…</span></div><div class="bar"><i id="progress"></i></div><div class="modes" id="modes"><button data-mode="hint" class="active">С подсказкой</button><button data-mode="outline">Без подсказки</button><button data-mode="memory">По памяти</button></div>
+<div id="writing"><div class="row stat"><span id="counter">Загрузка…</span></div><div class="bar"><i id="progress"></i></div><div class="modes" id="modes"><button data-mode="hint" class="active">С подсказкой</button><button data-mode="memory">По памяти</button></div>
 <div class="paper" id="paper"><svg id="board" viewBox="0 0 1024 1024" aria-label="Поле для рисования"><path d="M512 0V1024 M0 512H1024 M0 0L1024 1024 M1024 0L0 1024" fill="none" stroke="#48515b" stroke-width="3" stroke-dasharray="10 14"/><g id="outlines"></g><g id="guides"></g><g id="preview" fill="#80adff" opacity=".8" pointer-events="none" transform="translate(0 900) scale(1 -1)"></g><g id="ink"></g><g id="markers"></g><path id="live" fill="none" stroke="#edf3fa" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="strictSlot"><button type="button" id="strict" role="switch" aria-label="Строгая проверка" aria-checked="false" hidden>Строго</button></div></div><div class="feedback"><div id="status" class="status" role="status" aria-live="polite">Начни с синей точки.</div><button id="peek" type="button" aria-pressed="false" aria-label="Подглядеть — удерживай для показа текущего знака" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Подглядеть</button></div><div class="actions" id="actions"><button id="reset">↻ Сначала</button><button id="demo">▷ Образец</button><button id="next" class="primary">Далее →</button></div><div class="row bottom"><span id="learned">Освоено: 0</span></div></section><div class="row links"><button id="all">Все карточки</button></div></div><details class="muted"><summary>Источники и лицензия</summary><p><a href="https://github.com/chanind/hanzi-writer-data">Hanzi Writer Data</a> / <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, Arphic Public License. Звук: <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound">Pinyin MP3 (Unlicense)</a>; «Кофейня», нейтральные тоны и резерв — <a href="https://github.com/cjhoward/cedict-tts">CEDICT TTS, Christopher J. Howard (CC0)</a>.</p><pre id="license" style="white-space:pre-wrap"></pre></details></main>
 <dialog id="helpDialog" aria-labelledby="helpTitle"><h2 id="helpTitle">Как тренироваться</h2>
 <p><b>Пиньинь.</b> Набери слог латиницей и выбери знак тона: ¯ ˊ ˇ ˋ ·. Можно ввести готовый пиньинь (nǐ) или тон цифрой после слога (ni3). Если ошибся только в тоне, нажми «Проверить» и выбери другой знак.</p>
@@ -296,7 +297,7 @@ function translation(r){return (r.m||"").replace(/[(（][^()（）]*\p{Script=Ha
 
 let extra=read("extra",[]),done=new Set(read("done",[])),deck=initial.map((r,i)=>({c:r[0],p:r[1],m:r[2],t:r[3],set:r[4],key:r[5]??null}));for(let r of extra){let k=matchCard(deck,r);if(k<0)deck.push({...r,set:r.set==="basic"?"lesson1":r.set==="lesson"?"lesson2":r.set});else deck[k]={...deck[k],...r,set:deck[k].set,key:deck[k].key}}
 let list=[],idx=0,mode=params.get("mode")==="memory"?"memory":read("drawingMode","hint"),d=null,step=0,pointer=null,points=[],generation=0,demotimer=0,flash=0,demonstrating=false,cache={...embedded},pending=[];
-if(!["hint","outline","memory"].includes(mode))mode="hint";
+if(!["hint","memory"].includes(mode))mode="hint";
 $("license").textContent=license;
 let strictMemory=read("strictMemory",false)===true;
 const strictSwitch=$("strict");
@@ -304,7 +305,6 @@ strictSwitch.setAttribute("aria-checked",String(strictMemory));
 function relaxed(){return mode==="memory"&&!strictMemory}
 function instruction(){
   if(mode==="hint")return "Начни с синей точки.";
-  if(mode==="outline")return "Пиши черты в правильном порядке.";
   return strictMemory?"Старайся точно повторить образец.":"Соблюдай порядок и направление черт.";
 }
 strictSwitch.onclick=()=>{
@@ -670,7 +670,7 @@ function checkMemory(p){
   return null;
 }
 function check(p){return relaxed()?checkMemory(p):checkStrict(p)}
-function checkStrict(p){let a=sample(p,32),b=sample(med(step),32),tol=Math.min(105,Math.max(58,b.len*.24));if(a.len<Math.max(12,b.len*.43)||a.len>b.len*1.85)return "Проведи черту одним движением.";if(dist(a.p[0],b.p[0])>tol){if(dist(a.p[0],b.p.at(-1))<tol)return "Неверное направление или порядок.";return "Не та черта или неверное начало."}if(dist(a.p.at(-1),b.p.at(-1))>tol*1.2)return "Доведи черту до конца.";let e=a.p.map((v,i)=>dist(v,b.p[i]));if(e.reduce((s,v)=>s+v,0)/32>tol*.7||Math.max(...e)>tol*1.75)return "Обведи ближе к форме черты.";return null}
+function checkStrict(p){let a=sample(p,32),b=sample(med(step),32),tol=Math.min(105,Math.max(58,b.len*.24))*(mode==="hint"?1.15:1);if(a.len<Math.max(12,b.len*.43)||a.len>b.len*1.85)return "Проведи черту одним движением.";if(dist(a.p[0],b.p[0])>tol){if(dist(a.p[0],b.p.at(-1))<tol)return "Неверное направление или порядок.";return "Не та черта или неверное начало."}if(dist(a.p.at(-1),b.p.at(-1))>tol*1.2)return "Доведи черту до конца.";let e=a.p.map((v,i)=>dist(v,b.p[i]));if(e.reduce((s,v)=>s+v,0)/32>tol*.7||Math.max(...e)>tol*1.75)return "Обведи ближе к форме черты.";return null}
 function start(id,x,y){if(held!==null||!d||demonstrating||step>=d.strokes.length||pointer!==null)return;clearTimeout(flash);pointer=id;points=[xy(x,y)];$("live").setAttribute("stroke","#edf3fa");$("live").setAttribute("d",poly(points))}
 function move(id,x,y){if(pointer!==id)return;let p=xy(x,y);if(dist(points.at(-1),p)>2){points.push(p);$("live").setAttribute("d",poly(points))}}
 function end(id,x,y){
