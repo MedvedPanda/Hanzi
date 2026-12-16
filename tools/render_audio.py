@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (ROOT / "index.html").read_text(encoding="utf8")
 DECODE = json.JSONDecoder().raw_decode
 INITIAL = DECODE(SOURCE.split("const initial=", 1)[1].lstrip())[0]
+SENTENCES = DECODE(SOURCE.split("const sentenceDeck=", 1)[1].lstrip())[0]
 PHRASES = DECODE(SOURCE.split("const phrases=", 1)[1].lstrip())[0]
 LEXICON = DECODE(SOURCE.split("const lexicon=", 1)[1].lstrip())[0]
 COFFEE = DECODE(SOURCE.split("const coffeeWords=new Set(", 1)[1].lstrip())[0]
@@ -49,6 +50,9 @@ def tasks():
             rel = (f"coffee-v2/word/{key}" if voice == "female" and key in coffee_keys
                    else f"v3/{voice}/word/{key}")
             yield voice, rel, zh, [digits(key)]
+        for i, group in enumerate(SENTENCES, 1):
+            for j, (_, zh, pinyin, _) in enumerate(group, 1):
+                yield voice, f"v3/{voice}/sentence/{i}-{j}", zh, [digits(pinyin_key(pinyin))]
         for i, (zh, _, parts) in enumerate(DRINKS, 1):
             rel = (f"coffee-v2/menu/{i:02d}" if voice == "female" else f"v3/male/menu/{i:02d}")
             yield voice, rel, zh, [digits(LEXICON[w][2]) if LEXICON[w][2] else special[w] for w in parts]
