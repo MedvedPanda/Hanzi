@@ -213,7 +213,18 @@
   .choices button{min-height:40px}
 }
 
-</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark">Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="sentences">Предложения</button><button data-set="coffee">Кофейня</button></div><div id="coffeeTabs" hidden>
+
+.appHeading{grid-template-columns:minmax(0,1fr) auto auto;column-gap:clamp(5px,2vw,11px)}
+#offlineHanzi{min-height:44px;min-width:44px;padding:0 2px;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--blue);font-size:12px;white-space:nowrap}
+#offlineHanzi[data-ready=true]{color:var(--green)}
+#offlineMark{font-weight:700;font-size:16px}
+#offlineDialog{width:min(360px,calc(100vw - 28px))}
+#offlineDialog h2{margin-top:0}
+#offlineDialog progress{width:100%;accent-color:var(--blue);margin-bottom:12px}
+#offlineDialog form{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:360px){#offlineHanzi{font-size:11px}}
+
+</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark">Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><button type="button" id="offlineHanzi" aria-label="Офлайн-загрузка Hanzi" title="Офлайн-загрузка Hanzi"><span id="offlineMark" aria-hidden="true">↓</span><span id="offlineBadge">Офлайн</span></button><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="sentences">Предложения</button><button data-set="coffee">Кофейня</button></div><div id="coffeeTabs" hidden>
   <button id="coffeeWords" aria-pressed="true">Слова · 20</button>
   <button id="coffeeMenu" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h14v6a7 7 0 0 1-7 7h0a7 7 0 0 1-7-7ZM17 9h2a3 3 0 0 1 0 6h-2M6 3h1m3 0h1m3 0h1" stroke-linecap="round"/></svg>Чтение меню</button>
 </div>
@@ -256,6 +267,12 @@
 <div class="actions"><button type="button" id="reveal">Ответ</button><button type="submit" class="primary" id="checkTone">Проверить</button><button type="button" id="skip">Далее →</button></div></form>
 <div id="writing"><div class="row stat"><span id="counter">Загрузка…</span></div><div class="bar"><i id="progress"></i></div><div class="modes" id="modes"><button data-mode="hint" class="active">С подсказкой</button><button data-mode="memory">По памяти</button></div>
 <div class="paper" id="paper"><svg id="board" viewBox="0 0 1024 1024" aria-label="Поле для рисования"><path d="M512 0V1024 M0 512H1024 M0 0L1024 1024 M1024 0L0 1024" fill="none" stroke="#48515b" stroke-width="3" stroke-dasharray="10 14"/><g id="outlines"></g><g id="guides"></g><g id="preview" fill="#80adff" opacity=".8" pointer-events="none" transform="translate(0 900) scale(1 -1)"></g><g id="ink"></g><g id="markers"></g><path id="live" fill="none" stroke="#edf3fa" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="strictSlot"><button type="button" id="strict" role="switch" aria-label="Строгая проверка" aria-checked="false" hidden>Строго</button></div></div><div class="feedback"><div id="status" class="status" role="status" aria-live="polite">Начни с синей точки.</div><button id="peek" type="button" aria-pressed="false" aria-label="Подглядеть — удерживай для показа текущего знака" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Подглядеть</button></div><div class="actions" id="actions"><button id="reset">↻ Сначала</button><button id="demo">▷ Образец</button><button id="next" class="primary">Далее →</button></div><div class="row bottom"><span id="learned">Освоено: 0</span></div></section><div class="row links"><button id="all">Все карточки</button></div></div><details class="muted"><summary>Источники и лицензия</summary><p><a href="https://github.com/chanind/hanzi-writer-data">Hanzi Writer Data</a> / <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, Arphic Public License. Звук: <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound">Pinyin MP3 (Unlicense)</a>; «Кофейня», нейтральные тоны и резерв — <a href="https://github.com/cjhoward/cedict-tts">CEDICT TTS, Christopher J. Howard (CC0)</a>.</p><pre id="license" style="white-space:pre-wrap"></pre></details></main>
+<dialog id="offlineDialog" aria-labelledby="offlineTitle">
+<h2 id="offlineTitle">Hanzi без интернета</h2>
+<p id="offlineStatus" role="status" aria-live="polite"></p>
+<progress id="offlineProgress" aria-label="Загрузка офлайн-файлов" hidden></progress>
+<form method="dialog"><button type="button" id="downloadOffline" class="primary">Скачать всё</button><button type="submit">Закрыть</button></form>
+</dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle"><h2 id="helpTitle">Как тренироваться</h2>
 <p><b>Пиньинь.</b> Набери слог латиницей и выбери знак тона: ¯ ˊ ˇ ˋ ·. Можно ввести готовый пиньинь (nǐ) или тон цифрой после слога (ni3). Если ошибся только в тоне, нажми «Проверить» и выбери другой знак.</p>
 <p><b>Пропись.</b> С подсказкой видно начало черты, без неё остаётся пунктир. В режиме «По памяти» удерживай «Подглядеть», чтобы увидеть знак. «Образец» покажет порядок черт. Строгая проверка требует точнее повторить форму.</p>
@@ -356,7 +373,11 @@ function draw(){let o=$("outlines"),g=$("guides"),ink=$("ink"),m=$("markers");[o
 d.strokes.forEach((path,i)=>{let tr="translate(0 900) scale(1 -1)";if(i<step)el("path",{d:path,transform:tr,fill:"#e7eef7"},ink);else if(mode!=="memory"){el("path",{d:path,transform:tr,fill:"#a9bacd",opacity:".085"},o);el("path",{d:poly(med(i)),fill:"none",stroke:i===step&&mode==="hint"?"#80adff":"#738092","stroke-width":i===step&&mode==="hint"?14:10,"stroke-dasharray":"15 20","stroke-linecap":"round","stroke-linejoin":"round"},g)}});
 if(step<d.strokes.length&&mode==="hint"){let a=med(step),f=a[0],b=a[1]||f,ang=Math.atan2(b[1]-f[1],b[0]-f[0]);el("circle",{cx:f[0],cy:f[1],r:17,fill:"#80adff",stroke:"#121416","stroke-width":4},m);el("path",{d:"M-13 -12 L8 0 L-13 12",transform:"translate("+(f[0]+Math.cos(ang)*55)+" "+(f[1]+Math.sin(ang)*55)+") rotate("+ang*180/Math.PI+")",fill:"none",stroke:"#80adff","stroke-width":8,"stroke-linejoin":"round"},m)}
 $("counter").textContent=step===d.strokes.length?"Готово!":"Черта "+(step+1)+" из "+d.strokes.length;$("progress").style.width=step/d.strokes.length*100+"%";$("learned").textContent="Освоено: "+done.size+" из "+deck.length}
-async function getData(c){if(cache[c])return cache[c];let j=read("data-"+c,null);if(j?.medians?.length&&j.strokes?.length===j.medians.length)return cache[c]=j;let urls=["https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/"+encodeURIComponent(c)+".json","https://unpkg.com/hanzi-writer-data@2.0.1/"+encodeURIComponent(c)+".json"];for(let url of urls){try{let r=await fetch(url);if(!r.ok)continue;j=await r.json();if(!j.medians?.length||j.strokes?.length!==j.medians.length)continue;cache[c]=j;save("data-"+c,j);return j}catch{}}throw Error("Нет данных")}
+let bundledGlyphs;
+async function getData(c){if(cache[c])return cache[c];let j=read("data-"+c,null);if(j?.medians?.length&&j.strokes?.length===j.medians.length)return cache[c]=j;
+if(!bundledGlyphs)bundledGlyphs=fetch("./offline-glyphs.json").then(r=>{if(!r.ok)throw Error("glyphs");return r.json()}).then(r=>r.glyphs).catch(()=>{bundledGlyphs=null;return null});
+j=(await bundledGlyphs)?.[c];if(j?.medians?.length&&j.strokes?.length===j.medians.length)return cache[c]=j;
+let urls=["https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/"+encodeURIComponent(c)+".json","https://unpkg.com/hanzi-writer-data@2.0.1/"+encodeURIComponent(c)+".json"];for(let url of urls){try{let r=await fetch(url);if(!r.ok)continue;j=await r.json();if(!j.medians?.length||j.strokes?.length!==j.medians.length)continue;cache[c]=j;save("data-"+c,j);return j}catch{}}throw Error("Нет данных")}
 const peek=$("peek"),preview=$("preview");
 let held=null;
 function hidePreview(){
@@ -1075,4 +1096,81 @@ $("reloadHanzi").onclick=()=>{
  url.searchParams.set("refresh",Date.now().toString(36));
  location.replace(url.href);
 };
+const offlineToggle=$("offlineHanzi"),offlineDialog=$("offlineDialog"),offlineButton=$("downloadOffline");
+let offlineBusy=false,offlinePack=null,offlineProgress=null,offlineError="",offlineUpdated=false,lastOfflineCheck=0;
+const offlineSupported="serviceWorker" in navigator && "caches" in window;
+const offlineWorker=offlineSupported
+  ? navigator.serviceWorker.register("./offline-sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(reg=>reg.active).catch(()=>null)
+  : Promise.resolve(null);
+function renderOffline(){
+ const ready=!!offlinePack;
+ offlineToggle.dataset.ready=String(ready);
+ $("offlineMark").textContent=ready?"✓":"↓";
+ $("offlineBadge").textContent=ready?"Скачано":"Офлайн";
+ const status=offlineProgress
+  ? (offlineProgress.updating?"Обновление":"Загрузка")+"… "+Math.floor(100*offlineProgress.completed/offlineProgress.count)+"%"
+  : offlineBusy ? (ready?"Проверяю обновление…":"Подготовка к загрузке…")
+  : offlineError || (ready
+    ? (offlineUpdated?"Обновление скачано. Нажми Hanzi ↻, чтобы открыть новую версию.":"Скачано. Можно открыть Hanzi без интернета.")+
+      " ("+(offlinePack.bytes/1e6).toLocaleString("ru",{maximumFractionDigits:1})+" МБ)"
+    : "Встроенные уроки, прописи, предложения, меню и оба голоса. Нужно один раз скачать их с интернетом.");
+ $("offlineStatus").textContent=status;
+ const meter=$("offlineProgress");
+ meter.hidden=!offlineProgress;
+ if(offlineProgress){meter.max=offlineProgress.count;meter.value=offlineProgress.completed}
+ offlineButton.disabled=offlineBusy||!offlineSupported;
+ offlineButton.textContent=ready?"Проверить обновление":"Скачать всё";
+}
+async function offlineAction(action,manual=false){
+ if(offlineBusy)return;
+ if(action==="update"&&(!offlinePack||!navigator.onLine&&!manual))return;
+ offlineBusy=true;offlineProgress=null;
+ if(manual)offlineError="";
+ renderOffline();
+ const worker=await Promise.race([offlineWorker,new Promise(resolve=>setTimeout(()=>resolve(null),8000))]);
+ if(!worker){offlineBusy=false;offlineError="Офлайн-загрузка недоступна. Открой Hanzi в Safari или с домашнего экрана.";renderOffline();return}
+ return new Promise(resolve=>{
+  const channel=new MessageChannel();
+  let timer;
+  const finish=()=>{
+    clearTimeout(timer);channel.port1.close();offlineBusy=false;offlineProgress=null;renderOffline();resolve();
+  };
+  const delay=()=>setTimeout(()=>{
+    if(manual)offlineError=offlinePack?"Обновление не завершено. Скачанная версия осталась.":"Загрузка не завершилась. Попробуй ещё раз с интернетом.";
+    finish();
+  },35000);
+  timer=delay();
+  channel.port1.onmessage=({data})=>{
+    if(data.type==="progress"){
+      clearTimeout(timer);timer=delay();offlineProgress=data;renderOffline();return;
+    }
+    if(data.type==="done"){
+      offlinePack=data.pack;offlineUpdated=offlineUpdated||!!data.updated;offlineError="";
+    }else if(data.type==="error"){
+      if(manual||action==="status")offlineError=data.message==="storage"
+        ?"Не удалось сохранить файлы. Проверь свободное место и попробуй ещё раз."
+        : offlinePack?"Не удалось обновить. Скачанная версия осталась.":"Не удалось скачать. Проверь интернет и попробуй ещё раз.";
+    }
+    finish();
+  };
+  try{worker.postMessage({action},[channel.port2])}catch{if(manual)offlineError="Попробуй обновить Hanzi и повторить загрузку.";finish()}
+ });
+}
+offlineToggle.onclick=()=>{renderOffline();offlineDialog.showModal()};
+offlineButton.onclick=()=>{
+ if(!offlinePack)navigator.storage?.persist?.().catch(()=>{});
+ offlineAction(offlinePack?"update":"download",true);
+};
+function autoOfflineUpdate(){
+ if(offlineBusy||!offlinePack||!navigator.onLine||Date.now()-lastOfflineCheck<60000)return;
+ lastOfflineCheck=Date.now();offlineAction("update");
+}
+if(offlineSupported){
+ offlineAction("status").then(autoOfflineUpdate);
+ window.addEventListener("online",()=>{lastOfflineCheck=0;autoOfflineUpdate()});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoOfflineUpdate()});
+}else{
+ offlineError="Офлайн-загрузка недоступна. Открой Hanzi в Safari или с домашнего экрана.";renderOffline();
+}
+
 </script></body></html>
