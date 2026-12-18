@@ -29,10 +29,10 @@
 #front.testing .meaning{font-size:23px;color:inherit;font-weight:600}
 .feedback{display:flex;align-items:center;gap:6px}
 .feedback .status{flex:1;min-width:0}
-#peek{position:absolute;top:0;right:0;width:44px;min-height:44px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--blue);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#peek svg{background:#14191f;border-radius:50%}
-#peek svg{pointer-events:none}
-#peek[aria-pressed=true]{background:var(--blue);color:#102039}
+#peek{position:absolute;top:0;right:0;width:44px;min-height:44px;display:grid;place-items:start end;padding:7px;border:0;background:transparent;color:#9bb9e6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#peek svg{width:14px;height:14px;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:#14191f;border-radius:50%;pointer-events:none}
+#peek[aria-pressed=true] svg{color:#c8dcff}
+#peek:focus-visible{outline-offset:-3px}
 .tabs{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.4fr);gap:4px}
 .tabs button{padding:5px 0;white-space:nowrap;font-size:clamp(11px,3vw,14px)}
 @media(max-width:365px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:13px}}
