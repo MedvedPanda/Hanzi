@@ -23,7 +23,20 @@
 .hero.phrase{font-size:22px}
 #front.long{flex-wrap:wrap}#front.long .hero{flex-basis:100%;text-align:left}
 #front.long .pinyin{font-size:20px}
-#quiz{padding:16px 0 0}#answer{background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:20px;width:100%;padding:10px}
+#front.testing{grid-template-columns:repeat(2,minmax(0,1fr))}
+#quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(77px,23%);align-items:start;gap:8px}
+#typingSurface{min-width:0;min-height:clamp(174px,26dvh,248px);display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1px solid #475160;border-radius:10px;background:#14191f;padding:7px}
+#answer{background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:20px;width:100%;min-height:48px;padding:8px 9px}
+#quiz .actions{grid-template-columns:minmax(0,1fr);gap:3px;margin:0}
+#quiz .actions button{min-width:0;font-size:clamp(11px,3vw,13px);padding-inline:2px}
+#quiz #digits{gap:3px;margin:0}
+#typingSurface .status{min-height:0;text-align:left;padding:2px 3px;overflow-wrap:anywhere}
+#typingResult{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:auto;padding:2px 2px 0 5px;border-top:1px solid var(--border)}
+#typingReading{min-width:0;overflow-wrap:anywhere;font-size:clamp(18px,5vw,24px);font-weight:650}
+#quizSpeak{display:grid;place-items:center;flex:none;width:44px;min-height:44px;border:0;padding:0;background:transparent;color:var(--blue)}
+#quizSpeak svg{width:18px;height:18px}
+#quizSpeak.active{background:#233349}
+#quizSpeak[aria-busy=true]{opacity:.55}
 #digits{display:flex;gap:5px;margin:8px 0}#digits button{flex:1;padding:4px}
 #practice{min-height:38px;font-size:13px;padding:4px 10px;color:var(--blue)}
 #front.testing .meaning{font-size:23px;color:inherit;font-weight:600}
@@ -183,6 +196,12 @@
     margin:4px 0;
   }
   #exerciseCard:has(#writing:not([hidden])) #front{grid-area:front;margin:0}
+  #exerciseCard:has(#quiz:not([hidden])){padding:8px;margin:4px 0}
+  #front.testing .recallToggle{min-height:44px}
+  #front.testing .recallBody{min-height:44px;padding:2px 4px;gap:2px}
+  #front.testing .hero{font-size:32px}
+  #front.testing .hero.word{font-size:clamp(17px,5.5vw,28px)}
+  #front.testing .hero.phrase{font-size:17px}
   #exerciseCard:has(#writing:not([hidden])) #front .recallToggle{min-height:44px}
   #exerciseCard:has(#writing:not([hidden])) #front .recallBody{min-height:44px;padding:2px 4px;gap:2px}
   #exerciseCard:has(#writing:not([hidden])) #front .hero{font-size:32px}
@@ -254,11 +273,12 @@
   <div id="sentenceSummary" hidden><h2>Все задания пройдены</h2><p id="sentenceScore"></p><button type="button" id="sentenceRestart" class="primary">Пройти ещё раз</button></div>
   <details id="sentenceHelp"><summary>Как отвечать</summary><p>Переключись на китайскую клавиатуру «Пиньинь» и выбирай иероглифы. Пробелы и знаки препинания не влияют на проверку. Тренажёр знает несколько вариантов; если твой вариант не совпал, сравни его с примером. Имя Linghe в первом задании оставляем латиницей: в задании нет его иероглифов.</p></details>
 </section>
-<div id="study"><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Пиньинь</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><p id="studyRoundStatus" class="muted" role="status" hidden></p><div id="labels" aria-label="Подписи карточек"><button data-label="han">Иероглифы</button><button data-label="pin">Пиньинь</button><button data-label="ru">Русский</button></div><div class="choices" id="choices"></div>
-<section id="exerciseCard" class="card"><div id="front" class="recallGrid"><div class="recallTile" data-tile="han"><button type="button" class="recallToggle" data-mask="han" aria-label="Скрыть: Иероглиф" aria-pressed="false"><span>Иероглиф</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C5.4 6.8 8.7 5 12 5s6.6 1.8 10 7c-3.4 5.2-6.7 7-10 7S5.4 17.2 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg></button><div class="recallBody"><span class="recallAnswer" id="recall-han"><span class="hero" id="hero" lang="zh-Hans"></span></span><span class="recallHidden" aria-hidden="true">Скрыто</span></div></div><div class="recallTile" data-tile="pin"><button type="button" class="recallToggle" data-mask="pin" aria-label="Скрыть: Пиньинь" aria-pressed="false"><span>Пиньинь</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C5.4 6.8 8.7 5 12 5s6.6 1.8 10 7c-3.4 5.2-6.7 7-10 7S5.4 17.2 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg></button><button type="button" id="speak" class="audio recallBody" aria-label="Прослушать"><span class="recallAnswer" id="recall-pin"><span id="pinyin" class="pinyin"></span></span><span class="recallHidden" aria-hidden="true">Скрыто</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button></div><div class="recallTile" data-tile="ru"><button type="button" class="recallToggle" data-mask="ru" aria-label="Скрыть: Русский" aria-pressed="false"><span>Русский</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C5.4 6.8 8.7 5 12 5s6.6 1.8 10 7c-3.4 5.2-6.7 7-10 7S5.4 17.2 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg></button><div class="recallBody"><span class="recallAnswer" id="recall-ru"><span id="meaning" class="meaning"></span><span id="radicalBadge" class="radicalBadge" role="img" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a5 5 0 0 1-6.6 4.7L6 21H3v-3l8.3-8.4A5 5 0 1 1 21 8Z"/><circle cx="16" cy="8" r="1"/></svg><span id="radicalNumber" aria-hidden="true"></span></span><span id="freq" hidden></span></span><span class="recallHidden" aria-hidden="true">Скрыто</span></div></div></div><div id="audioStatus" class="muted" role="status" aria-live="polite" style="min-height:0;text-align:right"></div><form id="quiz" hidden><input id="answer" lang="en" aria-label="Ответ пиньинем" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Пиньинь" enterkeyhint="done">
+<div id="study"><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><p id="studyRoundStatus" class="muted" role="status" hidden></p><div id="labels" aria-label="Подписи карточек"><button data-label="han">Иероглифы</button><button data-label="pin">Пиньинь</button><button data-label="ru">Русский</button></div><div class="choices" id="choices"></div>
+<section id="exerciseCard" class="card"><div id="front" class="recallGrid"><div class="recallTile" data-tile="han"><button type="button" class="recallToggle" data-mask="han" aria-label="Скрыть: Иероглиф" aria-pressed="false"><span>Иероглиф</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C5.4 6.8 8.7 5 12 5s6.6 1.8 10 7c-3.4 5.2-6.7 7-10 7S5.4 17.2 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg></button><div class="recallBody"><span class="recallAnswer" id="recall-han"><span class="hero" id="hero" lang="zh-Hans"></span></span><span class="recallHidden" aria-hidden="true">Скрыто</span></div></div><div class="recallTile" data-tile="pin"><button type="button" class="recallToggle" data-mask="pin" aria-label="Скрыть: Пиньинь" aria-pressed="false"><span>Пиньинь</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C5.4 6.8 8.7 5 12 5s6.6 1.8 10 7c-3.4 5.2-6.7 7-10 7S5.4 17.2 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg></button><button type="button" id="speak" class="audio recallBody" aria-label="Прослушать"><span class="recallAnswer" id="recall-pin"><span id="pinyin" class="pinyin"></span></span><span class="recallHidden" aria-hidden="true">Скрыто</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button></div><div class="recallTile" data-tile="ru"><button type="button" class="recallToggle" data-mask="ru" aria-label="Скрыть: Русский" aria-pressed="false"><span>Русский</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C5.4 6.8 8.7 5 12 5s6.6 1.8 10 7c-3.4 5.2-6.7 7-10 7S5.4 17.2 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eyeSlash" d="M3 3l18 18"/></svg></button><div class="recallBody"><span class="recallAnswer" id="recall-ru"><span id="meaning" class="meaning"></span><span id="radicalBadge" class="radicalBadge" role="img" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a5 5 0 0 1-6.6 4.7L6 21H3v-3l8.3-8.4A5 5 0 1 1 21 8Z"/><circle cx="16" cy="8" r="1"/></svg><span id="radicalNumber" aria-hidden="true"></span></span><span id="freq" hidden></span></span><span class="recallHidden" aria-hidden="true">Скрыто</span></div></div></div><div id="audioStatus" class="muted" role="status" aria-live="polite" style="min-height:0;text-align:right"></div><form id="quiz" hidden><div id="typingSurface"><input id="answer" lang="en" aria-label="Ответ пиньинем" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Пиньинь" enterkeyhint="done">
 <div id="toneTargets" role="group" aria-label="Выбрать слог для исправления" hidden></div>
 <div id="digits" role="group" aria-label="Выбрать тон текущего слога" hidden><button type="button" data-digit="1" aria-label="Ровный тон">¯</button><button type="button" data-digit="2" aria-label="Восходящий тон">ˊ</button><button type="button" data-digit="3" aria-label="Нисходяще-восходящий тон">ˇ</button><button type="button" data-digit="4" aria-label="Нисходящий тон">ˋ</button><button type="button" data-digit="5" aria-label="Нейтральный тон">·</button></div>
-<div class="actions"><button type="button" id="reveal">Ответ</button><button type="submit" class="primary" id="checkTone">Проверить</button><button type="button" id="skip">Далее →</button></div></form>
+<div id="typingResult" hidden><span id="typingReading" lang="zh-Latn"></span><button id="quizSpeak" type="button" aria-label="Прослушать ответ" title="Прослушать ответ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button></div></div>
+<div class="actions"><button type="submit" class="primary" id="checkTone">Проверить</button><button type="button" id="skip">Далее →</button><button type="button" id="reveal">Ответ</button></div></form>
 <div id="writing"><div class="row stat"><span id="counter">Загрузка…</span></div><div class="bar"><i id="progress"></i></div>
 <div class="paper" id="paper"><svg id="board" viewBox="0 0 1024 1024" aria-label="Поле для рисования"><path d="M512 0V1024 M0 512H1024 M0 0L1024 1024 M1024 0L0 1024" fill="none" stroke="#48515b" stroke-width="3" stroke-dasharray="10 14"/><g id="outlines"></g><g id="guides"></g><g id="preview" fill="#80adff" opacity=".8" pointer-events="none" transform="translate(0 900) scale(1 -1)"></g><g id="ink"></g><g id="markers"></g><path id="live" fill="none" stroke="#edf3fa" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><button id="peek" type="button" aria-pressed="false" aria-label="Подглядеть — удерживай для показа текущего знака" title="Подглядеть" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="feedback"><div id="status" class="status" role="status" aria-live="polite"></div></div><div class="actions" id="actions"><button id="reset">↻ Сначала</button><button id="demo">▷ Образец</button><button id="previous">← Назад</button><button id="next" class="primary">Далее →</button><button type="button" id="hintToggle" aria-pressed="true">С подсказкой</button></div><div class="row bottom"><span id="learned">Освоено: 0</span></div></section><div class="row links"><button id="all">Все карточки</button></div></div><details class="muted"><summary>Источники и лицензия</summary><p><a href="https://github.com/chanind/hanzi-writer-data">Hanzi Writer Data</a> / <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, Arphic Public License. Звук: <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound">Pinyin MP3 (Unlicense)</a>; «Кофейня», нейтральные тоны и резерв — <a href="https://github.com/cjhoward/cedict-tts">CEDICT TTS, Christopher J. Howard (CC0)</a>.</p><pre id="license" style="white-space:pre-wrap"></pre></details></main>
 <dialog id="offlineDialog" aria-labelledby="offlineTitle">
@@ -423,6 +443,10 @@ function renderMode(){
   $("hintToggle").setAttribute("aria-pressed",String(mode==="hint"));
   $("front").classList.toggle("memory",!testing&&mode==="memory");
   $("front").querySelector('[data-tile="han"]').hidden=!testing&&mode==="memory";
+  $("front").querySelector('[data-tile="pin"]').hidden=testing;
+  const feedback=$("status").parentElement;
+  if(testing)$("typingResult").before(feedback);
+  else $("writing").after(feedback);
   $("quiz").hidden=!testing;
   $("writing").hidden=$("actions").hidden=$("learned").hidden=testing;
   for(const [id,value] of [["writeMode",!testing],["pinyinMode",testing]]){
@@ -490,8 +514,9 @@ function showEntry(r){
      label.style.fontStyle="normal";label.textContent=c;hero.append(label);
    });
  }
- $("speak").disabled=testing&&!answered;
- $("speak").setAttribute("aria-label",testing&&!answered?"Озвучка доступна после ответа":"Прослушать");
+ $("typingResult").hidden=!testing||!answered;
+ $("typingReading").textContent=testing&&answered?(r.p||"—"):"";
+ $("quizSpeak").disabled=!testing||!answered||!r.p;
  py.replaceChildren();
  const syllables=r.p.trim().split(/\s+/);
  {
@@ -585,7 +610,7 @@ $("toneTargets").onclick=e=>{
  for(const item of $("toneTargets").children)item.setAttribute("aria-pressed",String(item===button));
 };
 $("answer").oninput=()=>{
- if(answered){answered=false;showEntry(active())}
+ if(answered){stopAudio();answered=false;showEntry(active())}
  status("");
  setToneRepairs([]);
 };
@@ -773,7 +798,7 @@ function audioKey(r){
 const builtInVoiceKeys=new Set(initial.map(([c,p,m,t,set])=>audioKey({c,p,t,set})).filter(Boolean));
 const coffeeClipKeys=new Set([...coffeeWords].map(w=>lexicon[w][2]));
 let voiceChoice=read("voice-v3","female")==="male"?"male":"female";
-const audioPlayer=new Audio(),speak=$("speak");
+const audioPlayer=new Audio(),speak=$("speak"),quizSpeak=$("quizSpeak"),audioButtons=[speak,quizSpeak];
 audioPlayer.preload="none";
 let playId=0,deadline=0,waiting=0,deviceUtterance=null;
 function localWordPath(k){
@@ -785,8 +810,7 @@ function prepareAudio(){
 function soundMessage(t){$("audioStatus").textContent=t}
 function clearAudioState(){
   clearTimeout(deadline);clearTimeout(waiting);
-  speak.removeAttribute("aria-busy");
-  speak.classList.remove("active");
+  for(const button of audioButtons){button.removeAttribute("aria-busy");button.classList.remove("active")}
   soundMessage("");
 }
 function stopAudio(){
@@ -811,11 +835,11 @@ function playLocalWord(k){
   audioPlayer.onplaying=()=>{
     if(id!==playId)return;
     clearAudioState();
-    speak.classList.add("active");
+    (testing?quizSpeak:speak).classList.add("active");
   };
   audioPlayer.onerror=failed;
   audioPlayer.onended=()=>{if(id===playId)clearAudioState()};
-  speak.setAttribute("aria-busy","true");
+  (testing?quizSpeak:speak).setAttribute("aria-busy","true");
   waiting=setTimeout(()=>{if(id===playId)soundMessage("Загружаю звук…")},400);
   deadline=setTimeout(()=>failed(),6000);
   audioPlayer.src=localWordPath(k);
@@ -837,7 +861,8 @@ function playPersonalEntry(r){
   u.onerror=()=>{if(deviceUtterance===u){deviceUtterance=null;soundMessage("Системный голос недоступен.")}};
   synth.speak(u);
 }
-speak.onclick=()=>{
+speak.onclick=quizSpeak.onclick=()=>{
+  if(testing&&!answered)return;
   const r=active(),k=audioKey(r);
   if(!k){soundMessage("Для озвучки добавь пиньинь и тон.");return}
   if(builtInVoiceKeys.has(k))playLocalWord(k);
