@@ -20,8 +20,12 @@
 @media(prefers-reduced-motion:no-preference){.pinyin b{animation:pulse .32s ease-out}@keyframes pulse{from{opacity:.4;transform:translateY(4px)}}}
 .hero.phrase{font-size:22px}
 #quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(77px,23%);align-items:start;gap:8px}
-#typingSurface{min-width:0;min-height:clamp(174px,26dvh,248px);display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1px solid #475160;border-radius:10px;background:#14191f;padding:7px}
-#answer{background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:20px;width:100%;min-height:48px;padding:8px 9px}
+#typingSurface{min-width:0;min-height:138px;display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1px solid #475160;border-radius:10px;background:#14191f;padding:7px}
+#typingBar{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,24%);gap:8px;margin:5px 0 7px;align-items:center;overflow-anchor:none}
+#answer{min-width:0;background:#171b20;border:1px solid var(--border);border-radius:10px;font-size:17px;width:100%;height:44px;padding:6px 11px;scroll-margin-block:8px}
+#answer:focus{outline:2px solid #80adff;outline-offset:-2px}
+#checkTone{min-height:44px;font-size:clamp(11px,3.1vw,13px);padding-inline:3px}
+main:has(#typingBar:not([hidden])){overflow-anchor:none}
 #quiz .actions{grid-template-columns:minmax(0,1fr);gap:3px;margin:0}
 #quiz .actions button{min-width:0;font-size:clamp(11px,3vw,13px);padding-inline:2px}
 #quiz #digits{gap:3px;margin:0}
@@ -258,12 +262,12 @@
   <div id="sentenceSummary" hidden><h2>Все задания пройдены</h2><p id="sentenceScore"></p><button type="button" id="sentenceRestart" class="primary">Пройти ещё раз</button></div>
   <details id="sentenceHelp"><summary>Как отвечать</summary><p>Переключись на китайскую клавиатуру «Пиньинь» и выбирай иероглифы. Пробелы и знаки препинания не влияют на проверку. Тренажёр знает несколько вариантов; если твой вариант не совпал, сравни его с примером. Имя Linghe в первом задании оставляем латиницей: в задании нет его иероглифов.</p></details>
 </section>
-<div id="study"><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><p id="studyRoundStatus" class="muted" role="status" hidden></p><div class="choices" id="choices" role="region" aria-label="Слова раздела"></div>
-<section id="exerciseCard" class="card"><div id="audioStatus" class="muted" role="status" aria-live="polite" style="min-height:0;text-align:right"></div><form id="quiz" hidden><div id="typingSurface"><input id="answer" lang="en" aria-label="Ответ пиньинем" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Пиньинь" enterkeyhint="done">
+<div id="study"><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><p id="studyRoundStatus" class="muted" role="status" hidden></p><div id="typingBar" hidden><input id="answer" form="quiz" type="text" lang="en" aria-label="Ответ пиньинем" autocorrect="off" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Пиньинь" enterkeyhint="go"><button type="submit" form="quiz" class="primary" id="checkTone">Проверить</button></div><div class="choices" id="choices" role="region" aria-label="Слова раздела"></div>
+<section id="exerciseCard" class="card"><div id="audioStatus" class="muted" role="status" aria-live="polite" style="min-height:0;text-align:right"></div><form id="quiz" hidden><div id="typingSurface">
 <div id="toneTargets" role="group" aria-label="Выбрать слог для исправления" hidden></div>
 <div id="digits" role="group" aria-label="Выбрать тон текущего слога" hidden><button type="button" data-digit="1" aria-label="Ровный тон">¯</button><button type="button" data-digit="2" aria-label="Восходящий тон">ˊ</button><button type="button" data-digit="3" aria-label="Нисходяще-восходящий тон">ˇ</button><button type="button" data-digit="4" aria-label="Нисходящий тон">ˋ</button><button type="button" data-digit="5" aria-label="Нейтральный тон">·</button></div>
 <div id="typingResult" hidden><span id="typingReading" lang="zh-Latn"></span><button id="quizSpeak" type="button" aria-label="Прослушать ответ" title="Прослушать ответ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button></div></div>
-<div class="actions"><button type="submit" class="primary" id="checkTone">Проверить</button><button type="button" id="quizBack">← Назад</button><button type="button" id="skip">Далее →</button><button type="button" id="reveal">Ответ</button></div></form>
+<div class="actions"><button type="button" id="quizBack">← Назад</button><button type="button" id="skip">Далее →</button><button type="button" id="reveal">Ответ</button></div></form>
 <div id="writing"><div class="row stat"><span id="counter">Загрузка…</span></div><div class="bar"><i id="progress"></i></div>
 <div class="paper" id="paper"><svg id="board" viewBox="0 0 1024 1024" aria-label="Поле для рисования"><path d="M512 0V1024 M0 512H1024 M0 0L1024 1024 M1024 0L0 1024" fill="none" stroke="#41505e" stroke-width="2.5" stroke-dasharray="9 15"/><g id="outlines"></g><g id="guides"></g><g id="preview" fill="#80adff" opacity=".8" pointer-events="none" transform="translate(0 900) scale(1 -1)"></g><g id="ink"></g><g id="markers"></g><path id="live" fill="none" stroke="#edf3fa" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><button id="peek" type="button" aria-pressed="false" aria-label="Подглядеть — удерживай для показа текущего знака" title="Подглядеть" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="feedback"><div id="status" class="status" role="status" aria-live="polite"></div></div><div class="actions" id="actions"><button id="reset">↻ Сначала</button><button id="previous">← Назад</button><button id="next" class="primary">Далее →</button><button type="button" id="hintToggle" aria-pressed="true">С подсказкой</button></div><div class="row bottom"><span id="learned">Освоено: 0</span></div></section><div class="row links"><button id="all">Все карточки</button></div></div><details class="muted"><summary>Источники и лицензия</summary><p><a href="https://github.com/chanind/hanzi-writer-data">Hanzi Writer Data</a> / <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, Arphic Public License. Звук: <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound">Pinyin MP3 (Unlicense)</a>; «Кофейня», нейтральные тоны и резерв — <a href="https://github.com/cjhoward/cedict-tts">CEDICT TTS, Christopher J. Howard (CC0)</a>.</p><pre id="license" style="white-space:pre-wrap"></pre></details></main>
 <dialog id="offlineDialog" aria-labelledby="offlineTitle">
@@ -461,7 +465,7 @@ function renderMode(){
   const feedback=$("status").parentElement;
   if(testing)$("typingResult").before(feedback);
   else $("writing").after(feedback);
-  $("quiz").hidden=!testing;
+  $("quiz").hidden=$("typingBar").hidden=!testing||!!studyRound?.finished;
   $("writing").hidden=$("actions").hidden=$("learned").hidden=testing;
   for(const [id,value] of [["writeMode",!testing],["pinyinMode",testing]]){
     $(id).setAttribute("aria-pressed",String(value));
@@ -627,7 +631,13 @@ $("reveal").onclick=()=>reveal(false);
 $("skip").onclick=()=>nextStudyCard();
 $("quizBack").onclick=()=>{if(testing&&idx>0)choose(idx-1)};
 $("helpHanzi").onclick=()=>$("helpDialog").showModal();
-$("digits").addEventListener("pointerdown",e=>{if(e.target.closest("[data-digit]")&&document.activeElement===$("answer"))e.preventDefault()});
+// The keyboard should stay open when moving through cards or correcting tones.
+// Tap actions still fire; keyboard navigation and tapping away work normally.
+function preserveAnswerFocus(e){
+ if(e.button!==0||!testing||document.activeElement!==$("answer"))return;
+ if(e.target.closest("#checkTone, #quiz button, #choices .pickerWord"))e.preventDefault();
+}
+for(const event of ["pointerdown","mousedown"])$("study").addEventListener(event,preserveAnswerFocus);
 $("digits").onclick=e=>{
  const digit=Number(e.target.closest("[data-digit]")?.dataset.digit),a=$("answer");
  if(!digit||a.disabled)return;
@@ -639,7 +649,7 @@ $("digits").onclick=e=>{
  }
  const part=pendingSyllable();
  if(!part)return;
- a.setRangeText(applyPinyinTone(part.value,digit)+" ",part.start,part.end,"end");a.focus();a.oninput();
+ a.setRangeText(applyPinyinTone(part.value,digit)+" ",part.start,part.end,"end");a.focus({preventScroll:true});a.oninput();
 };
 async function choose(i,nextPart=0){
   if(!list.length)return;
