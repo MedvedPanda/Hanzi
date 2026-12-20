@@ -831,6 +831,7 @@ function audioKey(r){
   return keys.every(Boolean)?keys.join(""):null;
 }
 const builtInVoiceKeys=new Set(initial.map(([c,p,m,t,set])=>audioKey({c,p,t,set})).filter(Boolean));
+const audioRevision="?v=teacher-20261221";
 const coffeeClipKeys=new Set([...coffeeWords].map(w=>lexicon[w][2]));
 let voiceChoice=read("voice-v3","female")==="male"?"male":"female";
 const audioPlayer=new Audio(),quizSpeak=$("quizSpeak");
@@ -838,7 +839,7 @@ let audioControl=null;
 audioPlayer.preload="none";
 let playId=0,deadline=0,waiting=0,deviceUtterance=null;
 function localWordPath(k){
-  return (voiceChoice==="female"&&coffeeClipKeys.has(k)?"audio/coffee-v2/word/":"audio/v3/"+voiceChoice+"/word/")+k+".mp3";
+  return (voiceChoice==="female"&&coffeeClipKeys.has(k)?"audio/coffee-v2/word/":"audio/v3/"+voiceChoice+"/word/")+k+".mp3"+audioRevision;
 }
 function prepareAudio(){
   // No prefetch of the deck or voices: the chosen clip starts on the tap.
@@ -1024,7 +1025,7 @@ function menuSound(target,b){
  const clip=drinks.indexOf(target)+1;
  if(clip<1)return;
  silenceMenu();
- menuVoice.src=(voiceChoice==="female"?"audio/coffee-v2/menu/":"audio/v3/male/menu/")+String(clip).padStart(2,"0")+".mp3";
+ menuVoice.src=(voiceChoice==="female"?"audio/coffee-v2/menu/":"audio/v3/male/menu/")+String(clip).padStart(2,"0")+".mp3"+audioRevision;
  const reset=()=>{b.textContent="▷ Слушать название";b.classList.toggle("active",false)};
  const failed=()=>{reset();b.textContent="Повторить озвучку"};
  menuVoice.onended=reset;menuVoice.onerror=failed;
@@ -1166,7 +1167,7 @@ $("sentenceNext").onclick=()=>{
 };
 $("sentenceRestart").onclick=()=>{sentenceDone.clear();sentenceGroup=sentencePart=0;sentenceFinished=false;renderSentence()};
 $("sentencePlay").onclick=()=>{
- sentenceAudio.src="audio/v3/"+voiceChoice+"/sentence/"+(sentenceGroup+1)+"-"+(sentencePart+1)+".mp3";
+ sentenceAudio.src="audio/v3/"+voiceChoice+"/sentence/"+(sentenceGroup+1)+"-"+(sentencePart+1)+".mp3"+audioRevision;
  sentenceAudio.play()?.catch(()=>{$("sentenceFeedback").textContent="Не удалось воспроизвести запись."});
 };
 

@@ -1,26 +1,36 @@
 # Hanzi voice assets
 
-Female: Kokoro v1.0 `zf_xiaoxiao`. Male: Kokoro v1.0 `zm_yunxi`.
-Both use speed 0.93, explicit Mandarin pinyin via Misaki, and normalized mono
-24 kHz 40 kb/s MP3 clips. The approved original female Coffee clips are reused
-unchanged. No model or external audio service is loaded in the browser.
+Hanzi serves pre-rendered, same-origin MP3 files. It does not upload or synthesize
+private entries on a server, and the built-in phrases work offline.
 
-Set up Python, FFmpeg and the model once:
-```sh
-python -m pip install 'kokoro-onnx==0.6.1' 'misaki[zh]==0.9.4'
-mkdir -p /tmp/hanzi-model
-base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-curl -fL "$base/kokoro-v1.0.int8.onnx" -o /tmp/hanzi-model/kokoro.onnx
-curl -fL "$base/voices-v1.0.bin" -o /tmp/hanzi-model/voices.bin
-python tools/render_audio.py --model-dir /tmp/hanzi-model
-python tools/render_audio.py --check
-```
+- Female: Kokoro v1.0 `zf_xiaoxiao`, explicit pinyin, classroom pace and soft fades.
+- Male: Qwen3-TTS 0.6B CustomVoice `Uncle_Fu`, selected for clear Mandarin.
+  The approved standalone 是 / 十 and 我是老师 should not be resynthesized
+  unless they are being explicitly reviewed again.
+- Some male variants use [ZipVoice-Distill](https://huggingface.co/k2-fsa/ZipVoice) with only the approved synthetic teacher sentence as a reference. A few particles and polyphonic characters use checked same-voice contextual takes.
+- Female coffee words and menus have their existing `coffee-v2` paths.
+- The male model is [Qwen3-TTS, Apache-2.0](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice).
+  The female model is [Kokoro-82M, Apache-2.0](https://huggingface.co/hexgrad/Kokoro-82M).
+  Private reference recordings are not included in this repository.
 
-The renderer creates missing recordings only. If a published recording's text or
-pronunciation changes, regenerate its corresponding MP3; when editing a menu
-item also check its segmentation in `lexicon` and `drinks`. Preview in the app
-before publishing. [Model and license](https://huggingface.co/hexgrad/Kokoro-82M).
+Keep current MP3s as an input snapshot; render replacements to a fresh staging
+directory. Verify the active clip inventory with `python tools/render_audio.py --check`;
+this verifies paths, not pronunciation or that bytes changed. For a voice
+refresh, compare the staging hashes against the old release and check audible
+tones for short and long prompts before publishing. Only then rebuild the offline
+manifest with `python tools/build_offline.py` and confirm the new pack plays both
+voices while offline without clearing learner progress.
 
-Private browser-only entries can reuse a recording with the same pinyin and tone.
-Otherwise the app can use a visibly labeled, installed Mandarin system voice when
-the browser exposes one. It never sends those entries to a speech service.
+Run `python tools/render_male_audio.py --help` or
+`python tools/render_female_audio.py --help` for renderer options. Male models
+pinned for this release: `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice` revision
+`85e237c12c027371202489a0ec509ded67b5e4b5`, qwen-tts `0.1.1`, PyTorch CPU
+`2.6.0` (bfloat16 capable CPU); Python and FFmpeg required. Short recordings
+are cleaned and padded but are not pitch-shifted or time-stretched. A generated
+male clip rejected by the quality checks is left absent in staging; rerender
+it with a new seed and verify, rather than copying an outdated voice.
+
+For the alternative male renderer, supply the pinned Sherpa ZipVoice-Distill
+ONNX package and Vocos-24kHz vocoder, together with the approved synthetic
+teacher sentence (not a contributed human reference). Confirm pronunciation and
+check the resulting pitch contour rather than selecting on duration alone.
