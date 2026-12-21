@@ -3,7 +3,10 @@
 Hanzi serves pre-rendered, same-origin MP3 files. It does not upload or synthesize
 private entries on a server, and the built-in phrases work offline.
 
-- Female: Kokoro v1.0 `zf_xiaoxiao`, explicit pinyin, classroom pace and soft fades.
+- Female: Kokoro v1.0 `zf_xiaoxiao`, explicit pinyin and classroom pace.
+  For the December 20 source master, remove any detached synthetic onset
+  with `python tools/clean_female_onsets.py --source /path/to/original-checkout`.
+  Do not use its manually reviewed timestamps on a different render.
 - Male: Qwen3-TTS 0.6B CustomVoice `Uncle_Fu`, selected for clear Mandarin.
   The approved standalone 是 / 十 and 我是老师 should not be resynthesized
   unless they are being explicitly reviewed again.
