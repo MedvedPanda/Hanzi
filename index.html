@@ -252,8 +252,9 @@ main:has(#quiz:not([hidden])){overflow-anchor:none}
 #paper.bonus-paper #board>path:first-child{opacity:.45}
 #paper.bonus-paper #live{stroke-width:20}
 #paper.bonus-paper{background:#14191f}
-#bonusNote{margin:3px 0 6px;color:var(--muted);font-size:12px}
-</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark"><span class="brandAnimals" aria-hidden="true">🐻🐼</span>Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><button type="button" id="offlineHanzi" aria-label="Офлайн-загрузка Hanzi" title="Офлайн-загрузка Hanzi"><span id="offlineMark" aria-hidden="true">↓</span><span id="offlineBadge">Офлайн</span></button><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Пиньинь</button><button type="button" id="sentenceMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="lesson6">Урок 6</button><button data-set="coffee">Кофейня</button><button data-set="bonus">Бонус ✦</button></div><div id="coffeeTabs" hidden>
+#paper.bonus-paper.celebrate #ink path{fill:none;stroke:#a5edcf}
+#bonusImport{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:7px 0 5px} #bonusNote{color:var(--muted);font-size:12px;line-height:1.3;min-width:0;flex:1} .bonusLoad{display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 8px;border-radius:9px;background:#24344c;color:var(--blue);font-size:11px;font-weight:600;text-align:center;flex:none;cursor:pointer}
+</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark"><span class="brandAnimals" aria-hidden="true">🐻🐼</span>Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><button type="button" id="offlineHanzi" aria-label="Офлайн-загрузка Hanzi" title="Офлайн-загрузка Hanzi"><span id="offlineMark" aria-hidden="true">↓</span><span id="offlineBadge">Офлайн</span></button><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Пиньинь</button><button type="button" id="sentenceMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="lesson6">Урок 6</button><button data-set="coffee">Кофейня</button><button data-set="bonus">Бонус ✦</button></div><div id="bonusImport" hidden><span id="bonusNote"></span><label class="bonusLoad" for="bonusFile">↓ Загрузить рисунки</label><input id="bonusFile" type="file" accept=".json,application/json" hidden></div><div id="coffeeTabs" hidden>
   <button id="coffeeWords" aria-pressed="true">Слова · 20</button>
   <button id="coffeeMenu" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h14v6a7 7 0 0 1-7 7h0a7 7 0 0 1-7-7ZM17 9h2a3 3 0 0 1 0 6h-2M6 3h1m3 0h1m3 0h1" stroke-linecap="round"/></svg>Чтение меню</button>
 </div>
@@ -331,69 +332,51 @@ for(const w of coffeeWords){
   initial.push([w,p,m,w.length===1?tone(p):null,"coffee"]);
 }
 
-// Original line drawings for the bonus drawing exercises. Names are labels,
-// not vocabulary cards; the separately tracked practice never touches Hanzi mastery.
-const bonusAnimals=[
- ["🦔","刺猬","cì wei","Ёжик",[
-  "M12 66 Q10 56 20 53 Q22 44 27 40","M27 40 L28 31 L37 36 L43 24 L50 32 L59 20 L63 31 L74 24 L75 35 L86 32 L84 43 L94 45 L88 54 L95 61 L86 64","M86 64 Q85 79 67 80 L34 80 Q26 78 23 71",
-  "M23 71 Q13 72 12 66","M27 40 Q37 40 43 52 Q47 59 43 70","M34 80 Q32 86 40 87 L46 87",
-  "M67 80 Q64 87 73 87 L78 87","M9 63 Q7 66 11 68 Q15 68 15 64 Q12 61 9 63",
-  "M28 58 L28.2 58.2","M34 68 Q31 71 26 70","M49 44 L55 39","M61 46 L68 40","M54 57 L60 51","M72 56 L79 50"]],
- ["🐷","小猪","xiǎo zhū","Поросёнок",[
-  "M17 41 Q29 31 47 35 Q62 30 76 38 Q89 45 89 60","M89 60 Q88 74 74 77 L33 77 Q20 73 17 61 Q15 52 17 41",
-  "M22 40 Q11 21 31 30 L37 36","M61 35 Q77 18 82 36 L77 42",
-  "M33 55 Q49 47 62 55 Q71 60 62 68 Q48 74 34 68 Q25 62 33 55",
-  "M43 61 L43.2 61.2","M55 61 L55.2 61.2","M31 48 L31.2 48.2","M66 48 L66.2 48.2",
-  "M33 77 L31 86 L42 86 L44 77","M65 77 L66 86 L77 86 L75 77",
-  "M89 54 Q99 44 97 36 Q95 31 91 35 Q87 40 95 42"]],
- ["🦒","长颈鹿","cháng jǐng lù","Жираф",[
-  "M25 56 Q45 47 62 57 L68 28","M68 28 Q63 24 64 19 Q67 11 81 13 Q89 15 90 23 Q90 30 81 31","M81 31 L77 66 Q75 76 64 77 L35 77 Q22 73 22 65 Q22 60 25 56",
-  "M70 15 L68 6 Q68 3 71 5","M82 14 L84 6 Q87 3 88 7",
-  "M65 20 Q53 12 55 23 Q59 28 65 25","M90 22 Q99 15 96 25 Q94 28 89 27",
-  "M82 22 L82.2 22.2","M85 27 Q88 27 89 25",
-  "M35 77 L33 94 L40 94 L44 77","M62 77 L65 94 L72 94 L72 74",
-  "M24 60 Q10 65 11 79 L7 84","M42 55 L49 60 L46 67 L38 63 Z",
-  "M56 66 L62 61 L68 67 L64 73 L57 73 Z","M72 35 L79 38 L78 46 L71 43 Z","M70 50 L76 54 L74 60 L68 55 Z"]],
- ["🐰","兔子","tù zi","Заяц",[
-  "M33 40 Q20 18 29 9 Q37 3 43 36","M53 36 Q54 9 63 9 Q75 13 65 41",
-  "M33 40 Q22 46 22 58 Q22 74 43 77 Q64 79 76 64 Q82 48 65 41 Q51 32 33 40",
-  "M30 72 Q18 79 22 88 Q34 94 48 83","M69 72 Q84 78 81 87 Q68 94 53 83","M43 77 Q49 88 55 77",
-  "M36 55 L36.2 55.2","M61 55 L61.2 55.2","M45 63 Q50 59 55 63 L50 67 Z","M50 67 Q45 72 41 68","M50 67 Q54 72 58 68",
-  "M17 59 L32 63","M17 66 L32 67","M67 63 L83 59","M67 67 L83 66"]],
- ["🐱","猫","māo","Кот",[
-  "M23 43 L20 18 Q23 14 42 30 Q49 27 58 30 L79 18 L78 43 Q86 52 83 63 Q79 78 52 79 Q25 80 17 63 Q13 51 23 43",
-  "M27 31 L37 36","M72 31 L64 36","M32 52 Q38 47 44 52","M58 52 Q64 47 70 52",
-  "M46 62 L55 62 L50 67 Z","M50 67 Q46 73 41 69","M50 67 Q54 73 60 69",
-  "M7 54 L29 59","M7 63 L29 64","M93 54 L72 59","M93 63 L72 64",
-  "M32 76 Q21 88 30 91 L70 91 Q81 85 69 76","M70 90 Q94 94 92 77 Q91 70 86 74"]],
- ["🐻","熊","xióng","Медведь",[
-  "M22 33 Q11 28 15 19 Q22 5 35 16 Q38 20 37 25","M63 25 Q64 10 76 11 Q88 14 86 25 Q84 32 78 34",
-  "M22 33 Q30 22 49 22 Q69 21 78 34 Q89 47 84 59 Q80 74 51 77 Q21 77 16 59 Q10 46 22 33",
-  "M37 46 L37.2 46.2","M64 46 L64.2 46.2",
-  "M36 57 Q42 52 50 52 Q59 52 66 58 Q69 69 51 71 Q33 70 36 57",
-  "M45 57 Q50 54 55 57 L50 62 Z","M50 62 Q50 66 46 67","M50 62 Q51 66 55 67",
-  "M30 75 Q11 77 18 88 Q27 94 41 90","M69 75 Q88 77 82 88 Q72 94 59 90","M41 77 Q35 91 50 93 Q64 91 59 77"]],
- ["🐼","熊猫","xióng māo","Панда",[
-  "M22 33 Q12 28 16 19 Q23 8 33 16 Q37 21 35 25","M65 25 Q63 14 73 12 Q87 11 87 24 Q85 31 78 34",
-  "M22 33 Q31 23 50 23 Q69 23 78 34 Q88 47 83 61 Q75 76 50 77 Q25 77 17 61 Q11 48 22 33",
-  "M30 43 Q39 37 45 44 Q49 51 41 58 Q32 63 27 56 Q23 49 30 43",
-  "M70 43 Q61 37 55 44 Q51 51 59 58 Q68 63 73 56 Q77 49 70 43",
-  "M36 49 L36.2 49.2","M64 49 L64.2 49.2",
-  "M45 62 Q50 59 55 62 L50 67 Z","M50 67 Q45 72 41 69","M50 67 Q55 72 59 69",
-  "M30 76 Q13 78 18 89 Q28 96 41 90","M69 76 Q87 78 82 89 Q72 96 59 90","M41 78 Q35 92 50 94 Q65 92 59 78"]]
-].map(([c,zh,p,m,paths])=>({c,zh,p,m,paths,set:"bonus"}));
-const bonusDone=new Set(read("bonus-done",[]));
+// Personal illustration sets are imported on-device; they are not distributed
+// with the public app. Only validated plain SVG path data can be rendered.
+function parseBonusPack(pack){
+ if(pack?.format!=="hanzi-bonus-v1"||!Array.isArray(pack.animals)||!pack.animals.length||pack.animals.length>40)throw Error("Формат набора");
+ const short=(x,n)=>typeof x==="string"&&x.trim()&&x.length<=n;
+ const ids=new Set();
+ const animals=pack.animals.map(a=>{
+   if(!short(a.c,8)||[...a.c].length!==1||ids.has(a.c)||!short(a.zh,24)||!short(a.p,50)||!short(a.m,60)||!Array.isArray(a.paths)||!a.paths.length||a.paths.length>80)throw Error("Карточка");
+   ids.add(a.c);
+   if(!a.paths.every(path=>typeof path==="string"&&path.length<=2500&&/^M[0-9 .,+\-MLCQAZmlcqaz]+$/.test(path)))throw Error("Линии");
+   const fat=Array.isArray(a.fat)?a.fat.filter(i=>Number.isInteger(i)&&i>=0&&i<a.paths.length):[];
+   return {c:a.c,zh:a.zh,p:a.p,m:a.m,paths:a.paths,fat,set:"bonus"};
+ });
+ return {format:pack.format,title:short(pack.title,150)?pack.title:"Личные рисунки",source:short(pack.source,350)?pack.source:"",animals};
+}
+let personalBonus=null;
+try{const saved=read("bonus-pack-v1",null);if(saved)personalBonus=parseBonusPack(saved)}catch{}
+let bonusAnimals=personalBonus?.animals||[];
+const bonusDone=new Set(read("personal-bonus-done-v1",[]));
+function importBonus(pack){
+ const parsed=parseBonusPack(pack);
+ // Preserve the old pack on invalid input or storage failure.
+ const identical=JSON.stringify(personalBonus)===JSON.stringify(parsed);
+ localStorage.setItem("hanzi-v1-bonus-pack-v1",JSON.stringify(parsed));
+ personalBonus=parsed;bonusAnimals=parsed.animals;
+ if(!identical){bonusDone.clear();save("personal-bonus-done-v1",[]);}
+ select("bonus");
+}
+function showBonusImport(){
+ const button=$("bonusImport"),note=$("bonusNote");
+ button.hidden=currentSet!=="bonus";
+ note.hidden=currentSet!=="bonus";
+ note.textContent=personalBonus?personalBonus.title:"Загрузи личный набор рисунков (.json). Он хранится только на этом устройстве.";
+}
 function bonusData(r){
  const medians=r.paths.map(path=>{
    const svg=document.createElementNS(NS,"path");svg.setAttribute("d",path);
    // The detached path is measured in SVG's own 100-unit coordinate space.
    const length=svg.getTotalLength(),n=Math.max(2,Math.ceil(length/1.7));
-   return Array.from({length:n+1},(_,i)=>{const pt=svg.getPointAtLength(length*i/n);return [pt.x*10.24,900-pt.y*10.24]});
+   return Array.from({length:n+1},(_,i)=>{const pt=svg.getPointAtLength(length*i/n);return [40+pt.x*9.44,860-pt.y*9.44]});
  });
- return {animal:true,strokes:r.paths,medians};
+ return {animal:true,strokes:r.paths,medians,fat:new Set(r.fat||[])};
 }
 function animalPath(parent,path,color,width=2.1,opacity=1){
- return el("path",{d:path,transform:"scale(10.24)",fill:"none",stroke:color,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",opacity},parent);
+ return el("path",{d:path,transform:"translate(40 40) scale(9.44)",fill:"none",stroke:color,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",opacity},parent);
 }
 
 let part=0,written=0,advance=0,testing=false,answered=false,studyRound=null;
@@ -496,9 +479,9 @@ function clearInput(){discardPeek();hidePreview();pointer=null;points=[];$("live
 function draw(){let o=$("outlines"),g=$("guides"),ink=$("ink"),m=$("markers");[o,g,ink,m].forEach(x=>x.replaceChildren());if(!d)return;
 if(d.animal){
   d.strokes.forEach((path,i)=>{
-    if(i<step)animalPath(ink,path,"#e7eef7");
+    if(i<step)animalPath(ink,path,"#e7eef7",d.fat.has(i)?5.5:1.7);
     else if(mode==="hint"){
-      animalPath(o,path,"#a9bacd",2.1,.18);
+      animalPath(o,path,"#a9bacd",d.fat.has(i)?5.5:1.7,.18);
       const guide=animalPath(g,path,i===step?"#80adff":"#738092",i===step?1.55:1,.9);
       guide.setAttribute("stroke-dasharray","1.3 1.8");
     }
@@ -523,7 +506,7 @@ function showPreview(id){
   held=id;
   peek.setAttribute("aria-pressed","true");
   preview.setAttribute("transform",d.animal?"":"translate(0 900) scale(1 -1)");
-  for(const path of d.strokes.slice(step)){if(d.animal)animalPath(preview,path,"#80adff");else el("path",{d:path},preview)}
+  for(const [n,path] of d.strokes.slice(step).entries()){if(d.animal)animalPath(preview,path,"#80adff",d.fat.has(step+n)?5.5:1.7);else el("path",{d:path},preview)}
 }
 // The eye shares the paper: a stationary hold reveals; a drag draws from
 // the actual initial point, including motion before intent was resolved.
@@ -580,14 +563,14 @@ function renderMode(){
   else {$("writing").after(feedback);$("writing").before(audioStatus)}
   $("quiz").hidden=!testing||sentences||!!studyRound?.finished;
   $("tabs").hidden=sentences;
-  $("shuffle").hidden=sentences||reading;
+  $("shuffle").hidden=sentences||reading||(currentSet==="bonus"&&!bonusAnimals.length);
   $("writing").hidden=$("actions").hidden=$("learned").hidden=testing;
   for(const [id,value] of [["writeMode",!sentences&&!testing],["pinyinMode",!sentences&&testing],["sentenceMode",sentences]]){
     $(id).setAttribute("aria-pressed",String(value));
     $(id).disabled=!!studyRound&&!studyRound.finished;
   }
-  $("exerciseCard").hidden=testing||sentences||!!studyRound?.finished;
-  $("all").hidden=!!studyRound;
+  $("exerciseCard").hidden=testing||sentences||!!studyRound?.finished||(currentSet==="bonus"&&!bonusAnimals.length);
+  $("all").hidden=!!studyRound||currentSet==="bonus";
   updateStudyRound();
 }
 function setExercise(pinyin){
@@ -801,6 +784,7 @@ function showSelectedTab(s){
 function select(s,cardIndex=0){
  if(s==="bonus"&&currentSet&&currentSet!=="bonus"&&currentSet!=="sentences"){bonusPreviousSet=currentSet;bonusPreviousIndex=idx}
  currentSet=s;studyRound=null;
+ showBonusImport();
  if(s==="bonus")testing=false;
  paper.classList.toggle("bonus-paper",s==="bonus");
  sentenceAudio.pause();
@@ -815,7 +799,7 @@ function select(s,cardIndex=0){
  if(reading)testing=false;
  renderMode();
  switchPane(false);
- list=s==="bonus"?bonusAnimals:deck.filter(r=>s==="all"||r.set===s||(s==="keys"&&r.set==="lesson3"&&r.key));showSelectedTab(s);choose(cardIndex)}
+ list=s==="bonus"?bonusAnimals:deck.filter(r=>s==="all"||r.set===s||(s==="keys"&&r.set==="lesson3"&&r.key));showSelectedTab(s);if(!list.length){stopCelebration();clearInput();++generation;d=null;picker.hidden=true;$("shuffle").hidden=true;return}choose(cardIndex)}
 function xy(x,y){let b=board.getBoundingClientRect();return [(x-b.left)*1024/b.width,(y-b.top)*1024/b.height]}function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
 function sample(p,n){let cs=[0];for(let i=1;i<p.length;i++)cs.push(cs[i-1]+dist(p[i],p[i-1]));let len=cs.at(-1),j=1;if(!len)return{len:0,p:Array(n).fill(p[0])};return{len,p:Array.from({length:n},(_,i)=>{let t=len*i/(n-1);while(j<cs.length-1&&cs[j]<t)j++;let f=(t-cs[j-1])/Math.max(.001,cs[j]-cs[j-1]);return[p[j-1][0]+(p[j][0]-p[j-1][0])*f,p[j-1][1]+(p[j][1]-p[j-1][1])*f]})}}
 // Compare four sections in drawing order. A shifted or resized stroke still
@@ -823,7 +807,7 @@ function sample(p,n){let cs=[0];for(let i=1;i<p.length;i++)cs.push(cs[i-1]+dist(
 function checkBonusStroke(p){
  const a=sample(p,33),b=sample(med(step),33);
  const target=b.p,near=(x,arr)=>Math.min(...arr.map(y=>dist(x,y)));
- if(b.len<10)return dist(p[0],target[0])<60&&a.len<110?null:"Поставь точку ближе к образцу.";
+ if(b.len<35)return dist(p[0],target[0])<60&&a.len<110?null:"Поставь точку ближе к образцу.";
  if(a.len<Math.max(12,b.len*.43)||a.len>b.len*1.9)return "Проверь длину линии.";
  const forward=a.p.reduce((t,x,i)=>t+dist(x,target[i]),0)/33;
  const reverse=a.p.reduce((t,x,i)=>t+dist(x,target[32-i]),0)/33;
@@ -892,7 +876,7 @@ function end(id,x,y){
         celebrate(null);
         status("Начни сначала, чтобы написать всё слово.");
       }else{
-        if(r.set==="bonus"){bonusDone.add(cardId(r));save("bonus-done",[...bonusDone])}
+        if(r.set==="bonus"){bonusDone.add(cardId(r));save("personal-bonus-done-v1",[...bonusDone])}
         else{done.add(cardId(r));save("done",[...done])}
         recordStudyResult("correct");choices();
         status("✓ Отлично! "+r.c,"var(--green)");
@@ -1309,6 +1293,25 @@ $("reloadHanzi").onclick=()=>{
  url.searchParams.set("refresh",Date.now().toString(36));
  location.replace(url.href);
 };
+$("bonusFile").addEventListener("change",async e=>{
+ const input=e.target,file=input.files?.[0];if(!file)return;
+ try{if(file.size>600000)throw Error("Файл слишком большой");importBonus(JSON.parse(await file.text()))}
+ catch(err){$("bonusNote").textContent="Не удалось открыть набор. Выбери корректный JSON."}
+ finally{input.value=""}
+});
+// A private import link carries only data in its fragment, never in the HTTP request.
+(async()=>{
+ const match=location.hash.match(/^#bonus=([A-Za-z0-9_-]{1,20000})$/);if(!match)return;
+ try{
+   const b64=match[1].replace(/-/g,"+").replace(/_/g,"/");
+   const raw=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+   const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"));
+   const data=await new Response(stream).text();
+   if(data.length>600000)throw Error("Набор слишком большой");
+   importBonus(JSON.parse(data));
+   history.replaceState(null,"",location.pathname+location.search);
+ }catch{select("bonus");$("bonusNote").textContent="Ссылка не открылась. Загрузи файл рисунков."}
+})();
 const offlineToggle=$("offlineHanzi"),offlineDialog=$("offlineDialog"),offlineButton=$("downloadOffline");
 let offlineBusy=false,offlinePack=null,offlineProgress=null,offlineError="",offlineUpdated=false,lastOfflineCheck=0;
 const offlineSupported="serviceWorker" in navigator && "caches" in window;
@@ -1326,7 +1329,7 @@ function renderOffline(){
   : offlineError || (ready
     ? (offlineUpdated?"Обновление скачано. Нажми Hanzi ↻, чтобы открыть новую версию.":"Скачано. Можно открыть Hanzi без интернета.")+
       " ("+(offlinePack.bytes/1e6).toLocaleString("ru",{maximumFractionDigits:1})+" МБ)"
-    : "Встроенные уроки, прописи, бонусные рисунки, предложения, меню и оба голоса. Нужно один раз скачать их с интернетом.");
+    : "Встроенные уроки, прописи, предложения, меню и оба голоса. Личные рисунки сохраняются на устройстве. Нужно один раз скачать их с интернетом.");
  $("offlineStatus").textContent=status;
  const meter=$("offlineProgress");
  meter.hidden=!offlineProgress;
