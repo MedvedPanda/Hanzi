@@ -241,7 +241,19 @@ main:has(#quiz:not([hidden])){overflow-anchor:none}
 #exerciseMode button{padding-inline:clamp(4px,2vw,10px);white-space:nowrap}
 #exerciseLinks{min-width:0}
 @media(max-width:360px){#exerciseMode button,#shuffle{font-size:12px;padding-inline:5px}#helpHanzi{min-width:38px}}
-</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark"><span class="brandAnimals" aria-hidden="true">🐻🐼</span>Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><button type="button" id="offlineHanzi" aria-label="Офлайн-загрузка Hanzi" title="Офлайн-загрузка Hanzi"><span id="offlineMark" aria-hidden="true">↓</span><span id="offlineBadge">Офлайн</span></button><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Пиньинь</button><button type="button" id="sentenceMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="lesson6">Урок 6</button><button data-set="coffee">Кофейня</button></div><div id="coffeeTabs" hidden>
+
+/* Separate illustration practice, with the same familiar drawing controls. */
+#choices.bonus-picker .pickerWord{grid-template-columns:minmax(0,55%) minmax(0,1fr) 14px;padding-left:5px;gap:5px}
+#choices.bonus-picker .pickerPin{display:flex;align-items:baseline;gap:5px;font-size:13px}
+#choices.bonus-picker .pickerPin strong{font-weight:600;font-size:18px;white-space:nowrap}
+#choices.bonus-picker .pickerPin small{font-size:12px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+#choices.bonus-picker .pickerRu{font-size:13px}
+#choices .bonusEmoji{display:grid;place-items:center;width:27px;font-size:17px;flex:none}
+#paper.bonus-paper #board>path:first-child{opacity:.45}
+#paper.bonus-paper #live{stroke-width:20}
+#paper.bonus-paper{background:#14191f}
+#bonusNote{margin:3px 0 6px;color:var(--muted);font-size:12px}
+</style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark"><span class="brandAnimals" aria-hidden="true">🐻🐼</span>Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><button type="button" id="offlineHanzi" aria-label="Офлайн-загрузка Hanzi" title="Офлайн-загрузка Hanzi"><span id="offlineMark" aria-hidden="true">↓</span><span id="offlineBadge">Офлайн</span></button><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Пиньинь</button><button type="button" id="sentenceMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="lesson6">Урок 6</button><button data-set="coffee">Кофейня</button><button data-set="bonus">Бонус ✦</button></div><div id="coffeeTabs" hidden>
   <button id="coffeeWords" aria-pressed="true">Слова · 20</button>
   <button id="coffeeMenu" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h14v6a7 7 0 0 1-7 7h0a7 7 0 0 1-7-7ZM17 9h2a3 3 0 0 1 0 6h-2M6 3h1m3 0h1m3 0h1" stroke-linecap="round"/></svg>Чтение меню</button>
 </div>
@@ -318,6 +330,72 @@ for(const w of coffeeWords){
   const [p,m]=lexicon[w];
   initial.push([w,p,m,w.length===1?tone(p):null,"coffee"]);
 }
+
+// Original line drawings for the bonus drawing exercises. Names are labels,
+// not vocabulary cards; the separately tracked practice never touches Hanzi mastery.
+const bonusAnimals=[
+ ["🦔","刺猬","cì wei","Ёжик",[
+  "M12 66 Q10 56 20 53 Q22 44 27 40","M27 40 L28 31 L37 36 L43 24 L50 32 L59 20 L63 31 L74 24 L75 35 L86 32 L84 43 L94 45 L88 54 L95 61 L86 64","M86 64 Q85 79 67 80 L34 80 Q26 78 23 71",
+  "M23 71 Q13 72 12 66","M27 40 Q37 40 43 52 Q47 59 43 70","M34 80 Q32 86 40 87 L46 87",
+  "M67 80 Q64 87 73 87 L78 87","M9 63 Q7 66 11 68 Q15 68 15 64 Q12 61 9 63",
+  "M28 58 L28.2 58.2","M34 68 Q31 71 26 70","M49 44 L55 39","M61 46 L68 40","M54 57 L60 51","M72 56 L79 50"]],
+ ["🐷","小猪","xiǎo zhū","Поросёнок",[
+  "M17 41 Q29 31 47 35 Q62 30 76 38 Q89 45 89 60","M89 60 Q88 74 74 77 L33 77 Q20 73 17 61 Q15 52 17 41",
+  "M22 40 Q11 21 31 30 L37 36","M61 35 Q77 18 82 36 L77 42",
+  "M33 55 Q49 47 62 55 Q71 60 62 68 Q48 74 34 68 Q25 62 33 55",
+  "M43 61 L43.2 61.2","M55 61 L55.2 61.2","M31 48 L31.2 48.2","M66 48 L66.2 48.2",
+  "M33 77 L31 86 L42 86 L44 77","M65 77 L66 86 L77 86 L75 77",
+  "M89 54 Q99 44 97 36 Q95 31 91 35 Q87 40 95 42"]],
+ ["🦒","长颈鹿","cháng jǐng lù","Жираф",[
+  "M25 56 Q45 47 62 57 L68 28","M68 28 Q63 24 64 19 Q67 11 81 13 Q89 15 90 23 Q90 30 81 31","M81 31 L77 66 Q75 76 64 77 L35 77 Q22 73 22 65 Q22 60 25 56",
+  "M70 15 L68 6 Q68 3 71 5","M82 14 L84 6 Q87 3 88 7",
+  "M65 20 Q53 12 55 23 Q59 28 65 25","M90 22 Q99 15 96 25 Q94 28 89 27",
+  "M82 22 L82.2 22.2","M85 27 Q88 27 89 25",
+  "M35 77 L33 94 L40 94 L44 77","M62 77 L65 94 L72 94 L72 74",
+  "M24 60 Q10 65 11 79 L7 84","M42 55 L49 60 L46 67 L38 63 Z",
+  "M56 66 L62 61 L68 67 L64 73 L57 73 Z","M72 35 L79 38 L78 46 L71 43 Z","M70 50 L76 54 L74 60 L68 55 Z"]],
+ ["🐰","兔子","tù zi","Заяц",[
+  "M33 40 Q20 18 29 9 Q37 3 43 36","M53 36 Q54 9 63 9 Q75 13 65 41",
+  "M33 40 Q22 46 22 58 Q22 74 43 77 Q64 79 76 64 Q82 48 65 41 Q51 32 33 40",
+  "M30 72 Q18 79 22 88 Q34 94 48 83","M69 72 Q84 78 81 87 Q68 94 53 83","M43 77 Q49 88 55 77",
+  "M36 55 L36.2 55.2","M61 55 L61.2 55.2","M45 63 Q50 59 55 63 L50 67 Z","M50 67 Q45 72 41 68","M50 67 Q54 72 58 68",
+  "M17 59 L32 63","M17 66 L32 67","M67 63 L83 59","M67 67 L83 66"]],
+ ["🐱","猫","māo","Кот",[
+  "M23 43 L20 18 Q23 14 42 30 Q49 27 58 30 L79 18 L78 43 Q86 52 83 63 Q79 78 52 79 Q25 80 17 63 Q13 51 23 43",
+  "M27 31 L37 36","M72 31 L64 36","M32 52 Q38 47 44 52","M58 52 Q64 47 70 52",
+  "M46 62 L55 62 L50 67 Z","M50 67 Q46 73 41 69","M50 67 Q54 73 60 69",
+  "M7 54 L29 59","M7 63 L29 64","M93 54 L72 59","M93 63 L72 64",
+  "M32 76 Q21 88 30 91 L70 91 Q81 85 69 76","M70 90 Q94 94 92 77 Q91 70 86 74"]],
+ ["🐻","熊","xióng","Медведь",[
+  "M22 33 Q11 28 15 19 Q22 5 35 16 Q38 20 37 25","M63 25 Q64 10 76 11 Q88 14 86 25 Q84 32 78 34",
+  "M22 33 Q30 22 49 22 Q69 21 78 34 Q89 47 84 59 Q80 74 51 77 Q21 77 16 59 Q10 46 22 33",
+  "M37 46 L37.2 46.2","M64 46 L64.2 46.2",
+  "M36 57 Q42 52 50 52 Q59 52 66 58 Q69 69 51 71 Q33 70 36 57",
+  "M45 57 Q50 54 55 57 L50 62 Z","M50 62 Q50 66 46 67","M50 62 Q51 66 55 67",
+  "M30 75 Q11 77 18 88 Q27 94 41 90","M69 75 Q88 77 82 88 Q72 94 59 90","M41 77 Q35 91 50 93 Q64 91 59 77"]],
+ ["🐼","熊猫","xióng māo","Панда",[
+  "M22 33 Q12 28 16 19 Q23 8 33 16 Q37 21 35 25","M65 25 Q63 14 73 12 Q87 11 87 24 Q85 31 78 34",
+  "M22 33 Q31 23 50 23 Q69 23 78 34 Q88 47 83 61 Q75 76 50 77 Q25 77 17 61 Q11 48 22 33",
+  "M30 43 Q39 37 45 44 Q49 51 41 58 Q32 63 27 56 Q23 49 30 43",
+  "M70 43 Q61 37 55 44 Q51 51 59 58 Q68 63 73 56 Q77 49 70 43",
+  "M36 49 L36.2 49.2","M64 49 L64.2 49.2",
+  "M45 62 Q50 59 55 62 L50 67 Z","M50 67 Q45 72 41 69","M50 67 Q55 72 59 69",
+  "M30 76 Q13 78 18 89 Q28 96 41 90","M69 76 Q87 78 82 89 Q72 96 59 90","M41 78 Q35 92 50 94 Q65 92 59 78"]]
+].map(([c,zh,p,m,paths])=>({c,zh,p,m,paths,set:"bonus"}));
+const bonusDone=new Set(read("bonus-done",[]));
+function bonusData(r){
+ const medians=r.paths.map(path=>{
+   const svg=document.createElementNS(NS,"path");svg.setAttribute("d",path);
+   // The detached path is measured in SVG's own 100-unit coordinate space.
+   const length=svg.getTotalLength(),n=Math.max(2,Math.ceil(length/1.7));
+   return Array.from({length:n+1},(_,i)=>{const pt=svg.getPointAtLength(length*i/n);return [pt.x*10.24,900-pt.y*10.24]});
+ });
+ return {animal:true,strokes:r.paths,medians};
+}
+function animalPath(parent,path,color,width=2.1,opacity=1){
+ return el("path",{d:path,transform:"scale(10.24)",fill:"none",stroke:color,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",opacity},parent);
+}
+
 let part=0,written=0,advance=0,testing=false,answered=false,studyRound=null;
 const params=new URLSearchParams(location.search);
 function translation(r){return (r.m||"").replace(/[(（][^()（）]*\p{Script=Han}[^()（）]*[)）]/gu,"").replace(/\p{Script=Han}/gu,"").trim()}
@@ -356,6 +434,7 @@ function choices(){
    [listedDeck,listedMode,listedRound,listedRoundCard]=[list,testing,studyRound,roundCard];
    picker.replaceChildren();
    picker.classList.toggle("typing-picker",testing);
+   picker.classList.toggle("bonus-picker",currentSet==="bonus");
    for(const [i,r] of list.entries()){
      if(studyRound&&i!==idx)continue;
      const row=document.createElement("div");
@@ -365,7 +444,9 @@ function choices(){
      number.textContent=String(i+1).padStart(2,"0");
      number.setAttribute("aria-hidden","true");
      row.append(number);
-     if(!testing){
+     if(currentSet==="bonus"){
+       const icon=document.createElement("span");icon.className="bonusEmoji";icon.textContent=r.c;icon.setAttribute("aria-hidden","true");row.append(icon);
+     }else if(!testing){
        const audio=document.createElement("button");
        audio.type="button";audio.className="pickerAudio";audio.innerHTML=speakerIcon;
        audio.setAttribute("aria-label","Прослушать: "+(translation(r)||r.p||"№ "+(i+1)));
@@ -389,9 +470,11 @@ function choices(){
  for(const row of picker.children){
    const i=Number(row.dataset.index),r=list[i],selected=i===idx,pin=row.querySelector(".pickerPin"),word=row.querySelector(".pickerWord");
    row.classList.toggle("selected",selected);
-   row.classList.toggle("done",done.has(cardId(r)));
+   row.classList.toggle("done",(r.set==="bonus"?bonusDone:done).has(cardId(r)));
    if(selected)word.setAttribute("aria-current","true");else word.removeAttribute("aria-current");
-   if(!testing){
+   if(r.set==="bonus"){
+     const han=document.createElement("strong"),py=document.createElement("small");han.textContent=r.zh;han.lang="zh-Hans";py.textContent=r.p;pin.replaceChildren(han,py);
+   }else if(!testing){
      pin.replaceChildren();
      if(!selected||r.p?.trim().split(/\s+/).length<2)pin.textContent=r.p||"—";
      else for(const [j,syllable] of (r.p||"").trim().split(/\s+/).entries()){
@@ -411,9 +494,18 @@ function choices(){
 }
 function clearInput(){discardPeek();hidePreview();pointer=null;points=[];$("live").setAttribute("d","")}
 function draw(){let o=$("outlines"),g=$("guides"),ink=$("ink"),m=$("markers");[o,g,ink,m].forEach(x=>x.replaceChildren());if(!d)return;
-d.strokes.forEach((path,i)=>{let tr="translate(0 900) scale(1 -1)";if(i<step)el("path",{d:path,transform:tr,fill:"#e7eef7"},ink);else if(mode!=="memory"){el("path",{d:path,transform:tr,fill:"#a9bacd",opacity:".085"},o);el("path",{d:poly(med(i)),fill:"none",stroke:i===step&&mode==="hint"?"#80adff":"#738092","stroke-width":i===step&&mode==="hint"?14:10,"stroke-dasharray":"15 20","stroke-linecap":"round","stroke-linejoin":"round"},g)}});
-if(step<d.strokes.length&&mode==="hint"){let a=med(step),f=a[0],b=a[1]||f,ang=Math.atan2(b[1]-f[1],b[0]-f[0]);el("circle",{cx:f[0],cy:f[1],r:17,fill:"#80adff",stroke:"#121416","stroke-width":4},m);el("path",{d:"M-13 -12 L8 0 L-13 12",transform:"translate("+(f[0]+Math.cos(ang)*55)+" "+(f[1]+Math.sin(ang)*55)+") rotate("+ang*180/Math.PI+")",fill:"none",stroke:"#80adff","stroke-width":8,"stroke-linejoin":"round"},m)}
-$("counter").textContent=step===d.strokes.length?"Готово!":"Черта "+(step+1)+" из "+d.strokes.length;$("progress").style.width=step/d.strokes.length*100+"%";$("learned").textContent="Освоено: "+done.size+" из "+deck.length}
+if(d.animal){
+  d.strokes.forEach((path,i)=>{
+    if(i<step)animalPath(ink,path,"#e7eef7");
+    else if(mode==="hint"){
+      animalPath(o,path,"#a9bacd",2.1,.18);
+      const guide=animalPath(g,path,i===step?"#80adff":"#738092",i===step?1.55:1,.9);
+      guide.setAttribute("stroke-dasharray","1.3 1.8");
+    }
+  });
+}else d.strokes.forEach((path,i)=>{let tr="translate(0 900) scale(1 -1)";if(i<step)el("path",{d:path,transform:tr,fill:"#e7eef7"},ink);else if(mode!=="memory"){el("path",{d:path,transform:tr,fill:"#a9bacd",opacity:".085"},o);el("path",{d:poly(med(i)),fill:"none",stroke:i===step&&mode==="hint"?"#80adff":"#738092","stroke-width":i===step&&mode==="hint"?14:10,"stroke-dasharray":"15 20","stroke-linecap":"round","stroke-linejoin":"round"},g)}});
+if(step<d.strokes.length&&mode==="hint"){let a=med(step),f=a[0],b=a[1]||f,ang=Math.atan2(b[1]-f[1],b[0]-f[0]);el("circle",{cx:f[0],cy:f[1],r:17,fill:"#80adff",stroke:"#121416","stroke-width":4},m);if(!d.animal||sample(a,5).len>65)el("path",{d:"M-13 -12 L8 0 L-13 12",transform:"translate("+(f[0]+Math.cos(ang)*55)+" "+(f[1]+Math.sin(ang)*55)+") rotate("+ang*180/Math.PI+")",fill:"none",stroke:"#80adff","stroke-width":8,"stroke-linejoin":"round"},m)}
+$("counter").textContent=step===d.strokes.length?"Готово!":(d.animal?"Линия ":"Черта ")+(step+1)+" из "+d.strokes.length;$("progress").style.width=step/d.strokes.length*100+"%";$("learned").textContent=d.animal?"Нарисовано: "+bonusDone.size+" из "+bonusAnimals.length:"Освоено: "+done.size+" из "+deck.length}
 let bundledGlyphs;
 async function getData(c){if(cache[c])return cache[c];let j=read("data-"+c,null);if(j?.medians?.length&&j.strokes?.length===j.medians.length)return cache[c]=j;
 if(!bundledGlyphs)bundledGlyphs=fetch("./offline-glyphs.json").then(r=>{if(!r.ok)throw Error("glyphs");return r.json()}).then(r=>r.glyphs).catch(()=>{bundledGlyphs=null;return null});
@@ -430,7 +522,8 @@ function showPreview(id){
   if(held!==null||mode!=="memory"||testing||!d||pointer!==null||step>=d.strokes.length)return;
   held=id;
   peek.setAttribute("aria-pressed","true");
-  for(const path of d.strokes.slice(step))el("path",{d:path},preview);
+  preview.setAttribute("transform",d.animal?"":"translate(0 900) scale(1 -1)");
+  for(const path of d.strokes.slice(step)){if(d.animal)animalPath(preview,path,"#80adff");else el("path",{d:path},preview)}
 }
 // The eye shares the paper: a stationary hold reveals; a drag draws from
 // the actual initial point, including motion before intent was resolved.
@@ -500,6 +593,7 @@ function renderMode(){
 function setExercise(pinyin){
  if(studyRound&&!studyRound.finished)return;
  if(currentSet==="sentences"){testing=pinyin;select(lastWordSet,lastWordIndex);return}
+ if(currentSet==="bonus"){if(pinyin){testing=true;select(bonusPreviousSet,bonusPreviousIndex)}return}
  if(reading){testing=pinyin;switchPane(false);renderMode();choose(idx);return}
  if(testing===pinyin&&!studyRound)return;
  testing=pinyin;
@@ -509,7 +603,7 @@ function setExercise(pinyin){
 $("writeMode").onclick=()=>setExercise(false);
 $("pinyinMode").onclick=()=>setExercise(true);
 $("sentenceMode").onclick=()=>{if(currentSet!=="sentences"){
-  if(currentSet){lastWordSet=currentSet;lastWordIndex=idx}
+  if(currentSet&&currentSet!=="bonus"){lastWordSet=currentSet;lastWordIndex=idx}
   select("sentences");
 }};
 function updateStudyRound(){
@@ -692,7 +786,7 @@ async function choose(i,nextPart=0){
 stopAudio();clearTimeout(flash);clearInput();idx=(i+list.length)%list.length;step=0;d=null;let token=++generation,r=active();setToneRepairs([]);updateStudyRound();prepareAudio();showEntry(r);$("counter").textContent="Загрузка черт…";$("progress").style.width="0";["outlines","guides","ink","markers"].forEach(k=>$(k).replaceChildren());choices();if(testing){
  const ok=!!r.p;$("answer").disabled=$("checkTone").disabled=!ok;
  status(ok?"":"У этой карточки нет пиньиня.",undefined,ok?"":"Нет пиньиня");return
-}status("Загружаем образец…");try{let j=await getData([...r.c][part]);if(token!==generation)return;d=j;draw();status("")}catch{if(token===generation)status("Нет данных черт. Проверь интернет и нажми «Сначала».","var(--red)")}}
+}status("Загружаем образец…");try{let j=r.set==="bonus"?bonusData(r):await getData([...r.c][part]);if(token!==generation)return;d=j;draw();status("")}catch{if(token===generation)status("Нет данных черт. Проверь интернет и нажми «Сначала».","var(--red)")}}
 function showSelectedTab(s){
  const tabs=$("tabs");
  for(const b of tabs.querySelectorAll("[data-set]")){
@@ -705,7 +799,10 @@ function showSelectedTab(s){
  }
 }
 function select(s,cardIndex=0){
+ if(s==="bonus"&&currentSet&&currentSet!=="bonus"&&currentSet!=="sentences"){bonusPreviousSet=currentSet;bonusPreviousIndex=idx}
  currentSet=s;studyRound=null;
+ if(s==="bonus")testing=false;
+ paper.classList.toggle("bonus-paper",s==="bonus");
  sentenceAudio.pause();
  $("sentencePanel").hidden=s!=="sentences";
  if(s==="sentences"){
@@ -718,12 +815,26 @@ function select(s,cardIndex=0){
  if(reading)testing=false;
  renderMode();
  switchPane(false);
- list=deck.filter(r=>s==="all"||r.set===s||(s==="keys"&&r.set==="lesson3"&&r.key));showSelectedTab(s);choose(cardIndex)}
+ list=s==="bonus"?bonusAnimals:deck.filter(r=>s==="all"||r.set===s||(s==="keys"&&r.set==="lesson3"&&r.key));showSelectedTab(s);choose(cardIndex)}
 function xy(x,y){let b=board.getBoundingClientRect();return [(x-b.left)*1024/b.width,(y-b.top)*1024/b.height]}function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1])}
 function sample(p,n){let cs=[0];for(let i=1;i<p.length;i++)cs.push(cs[i-1]+dist(p[i],p[i-1]));let len=cs.at(-1),j=1;if(!len)return{len:0,p:Array(n).fill(p[0])};return{len,p:Array.from({length:n},(_,i)=>{let t=len*i/(n-1);while(j<cs.length-1&&cs[j]<t)j++;let f=(t-cs[j-1])/Math.max(.001,cs[j]-cs[j-1]);return[p[j-1][0]+(p[j][0]-p[j-1][0])*f,p[j-1][1]+(p[j][1]-p[j-1][1])*f]})}}
 // Compare four sections in drawing order. A shifted or resized stroke still
 // has the same directions, including on either side of a bend.
+function checkBonusStroke(p){
+ const a=sample(p,33),b=sample(med(step),33);
+ const target=b.p,near=(x,arr)=>Math.min(...arr.map(y=>dist(x,y)));
+ if(b.len<10)return dist(p[0],target[0])<60&&a.len<110?null:"Поставь точку ближе к образцу.";
+ if(a.len<Math.max(12,b.len*.43)||a.len>b.len*1.9)return "Проверь длину линии.";
+ const forward=a.p.reduce((t,x,i)=>t+dist(x,target[i]),0)/33;
+ const reverse=a.p.reduce((t,x,i)=>t+dist(x,target[32-i]),0)/33;
+ const closed=dist(target[0],target[32])<55;
+ const gap=Math.max(a.p.reduce((t,x)=>t+near(x,target),0)/33,target.reduce((t,x)=>t+near(x,a.p),0)/33);
+ const limit=Math.min(82,24+b.len*.08);
+ if(gap>limit||(!closed&&Math.min(forward,reverse)>limit*1.9))return "Попробуй повторить форму линии.";
+ return null;
+}
 function checkStroke(p){
+  if(d.animal)return checkBonusStroke(p);
   const a=sample(p,33),b=sample(med(step),33);
   if(a.len<Math.max(12,b.len*.35))return "Попробуй провести черту длиннее.";
   if(a.len>b.len*2.1)return "Попробуй провести черту короче.";
@@ -781,7 +892,9 @@ function end(id,x,y){
         celebrate(null);
         status("Начни сначала, чтобы написать всё слово.");
       }else{
-        done.add(cardId(r));save("done",[...done]);recordStudyResult("correct");choices();
+        if(r.set==="bonus"){bonusDone.add(cardId(r));save("bonus-done",[...bonusDone])}
+        else{done.add(cardId(r));save("done",[...done])}
+        recordStudyResult("correct");choices();
         status("✓ Отлично! "+r.c,"var(--green)");
         celebrate(studyRound||idx+1<list.length?nextStudyCard:null);
       }
@@ -934,7 +1047,7 @@ $("close").onclick=()=>$("dialog").close();$("upload").onchange=async e=>{let f=
 $("save").onclick=()=>{let incoming=[...parse($("newchars").value),...pending],n=0;for(let r of incoming){let k=matchCard(deck,r);if(k>=0){if(!r.p&&!r.m)continue;let old=deck[k];r={...old,p:r.p||old.p,m:r.m||old.m,t:r.p?r.t:old.t};deck[k]=r}else deck.push(r);let j=matchCard(extra,r);if(j<0)extra.push(r);else extra[j]=r;n++}if(!n){$("importstatus").textContent="Нет новых знаков";return}save("extra",extra);$("newchars").value="";$("upload").value="";pending=[];$("dialog").close();select("all");let k=matchCard(deck,incoming[0]);if(k>=0)choose(k)};
 // Reading runs separately from handwriting progress and the pinyin test.
 const coreDrinks=drinks.filter(d=>d.words.every(w=>coffeeWords.has(w)||w==="SOE"));
-let currentSet="",lastWordSet="lesson1",lastWordIndex=0,reading=false,fullMenu=read("menuFull",false)===true;
+let currentSet="",lastWordSet="lesson1",lastWordIndex=0,bonusPreviousSet="lesson1",bonusPreviousIndex=0,reading=false,fullMenu=read("menuFull",false)===true;
 let reverseMenu=read("menuReverse",false)===true;
 let round=[],position=0,picked=null,review=[],alternatives=[];
 const menuVoice=new Audio();
@@ -949,7 +1062,7 @@ function switchPane(open){
   if(open){
     stopCelebration();
     // Save the current exercise, even if switching during the automatic step.
-    if(d&&step===d.strokes.length&&part+1<[...active().c].length)choose(idx,part+1);
+    if(d&&step===d.strokes.length&&active()&&part+1<[...active().c].length)choose(idx,part+1);
   }
   $("coffeeTabs").hidden=currentSet!=="coffee";
   $("coffeeWords").setAttribute("aria-pressed",String(!open));
@@ -1172,7 +1285,7 @@ $("sentencePlay").onclick=()=>{
 };
 
 function wordSet(lesson){
- return ["coffee","keys","numbers","all"].includes(lesson)?lesson:/^[1-6]$/.test(lesson||"")?"lesson"+lesson:"lesson1";
+ return ["bonus","coffee","keys","numbers","all"].includes(lesson)?lesson:/^[1-6]$/.test(lesson||"")?"lesson"+lesson:"lesson1";
 }
 const exercise=params.get("exercise"),lesson=params.get("lesson");
 testing=exercise==="pinyin"||(!exercise&&params.has("tones"));
@@ -1213,7 +1326,7 @@ function renderOffline(){
   : offlineError || (ready
     ? (offlineUpdated?"Обновление скачано. Нажми Hanzi ↻, чтобы открыть новую версию.":"Скачано. Можно открыть Hanzi без интернета.")+
       " ("+(offlinePack.bytes/1e6).toLocaleString("ru",{maximumFractionDigits:1})+" МБ)"
-    : "Встроенные уроки, прописи, предложения, меню и оба голоса. Нужно один раз скачать их с интернетом.");
+    : "Встроенные уроки, прописи, бонусные рисунки, предложения, меню и оба голоса. Нужно один раз скачать их с интернетом.");
  $("offlineStatus").textContent=status;
  const meter=$("offlineProgress");
  meter.hidden=!offlineProgress;
