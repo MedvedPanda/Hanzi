@@ -252,6 +252,28 @@ main:has(#quiz:not([hidden])){overflow-anchor:none}
 #paper.bonus-paper #board>path:first-child{opacity:.45}
 #paper.bonus-paper #live{stroke-width:20}
 #paper.bonus-paper{background:#14191f}
+/* Bonus drawings use the entire card width; controls stay above the square. */
+#exerciseCard.bonus-layout:has(#writing:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"audio" "tools" "stat" "bar" "paper" "status" "learned";
+  gap:4px;
+}
+#exerciseCard.bonus-layout #writing,
+#exerciseCard.bonus-layout .feedback{display:contents}
+#exerciseCard.bonus-layout #audioStatus{grid-area:audio}
+#exerciseCard.bonus-layout #audioStatus:empty{display:none}
+#exerciseCard.bonus-layout #writing .stat{grid-area:stat;margin:2px 0 0;min-height:22px}
+#exerciseCard.bonus-layout #writing .bar{grid-area:bar}
+#exerciseCard.bonus-layout #paper{grid-area:paper;width:100%;min-width:0;margin:2px 0 0}
+#exerciseCard.bonus-layout:has(#writing:not([hidden])) #actions{
+  grid-area:tools;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1.45fr);
+  gap:4px;margin:0 0 2px
+}
+#exerciseCard.bonus-layout:has(#writing:not([hidden])) #actions button{
+  min-width:0;min-height:44px;padding:4px 2px;font-size:clamp(10px,2.85vw,13px);white-space:nowrap
+}
+#exerciseCard.bonus-layout #status{grid-area:status;min-height:0;padding:2px 0}
+#exerciseCard.bonus-layout .bottom{grid-area:learned}
 #paper.bonus-paper.celebrate #ink path{fill:none;stroke:#a5edcf}
 #bonusImport{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:7px 0 5px} #bonusNote{color:var(--muted);font-size:12px;line-height:1.3;min-width:0;flex:1} .bonusLoad{display:flex;align-items:center;justify-content:center;min-height:42px;padding:4px 8px;border-radius:9px;background:#24344c;color:var(--blue);font-size:11px;font-weight:600;text-align:center;flex:none;cursor:pointer}
 </style></head><body><main><header class="appHeading"><h1><button type="button" id="reloadHanzi" aria-label="Hanzi: обновить приложение" title="Обновить Hanzi"><span class="brandMark"><span class="brandAnimals" aria-hidden="true">🐻🐼</span>Hanzi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M4.7 9a8 8 0 0 1 13.2-3.6L20 10M4 14l2.1 4.6A8 8 0 0 0 19.3 15"/></svg></span><small>Китайская пропись</small></button></h1><button type="button" id="offlineHanzi" aria-label="Офлайн-загрузка Hanzi" title="Офлайн-загрузка Hanzi"><span id="offlineMark" aria-hidden="true">↓</span><span id="offlineBadge">Офлайн</span></button><div id="voicePicker" role="group" aria-labelledby="voiceLabel"><span id="voiceLabel">Озвучка</span><div class="voiceOptions"><button id="voiceFemale" type="button" aria-label="Женский голос" title="Женский голос" aria-pressed="true"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5c0 2 .6 3.2 1.5 4.5h-3M7.5 10.5c0 2-.6 3.2-1.5 4.5h3m-1.5-4.5c2 0 3.8-1.1 5-3 1.1 1.2 2.4 2 4 2.3m-.2.3c-.1 2.8-2 5-4.3 5s-4.2-2.2-4.3-4.6M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button><button id="voiceMale" type="button" aria-label="Мужской голос" title="Мужской голос" aria-pressed="false"><span class="voiceGlyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 10.5 7 8V5.6c1.7.1 3.2-.4 4.5-1.6 1 .9 2.3 1.2 3.7 1.2L17 6.8v2.4l-.6 1.3c0 2.6-2 4.6-4.4 4.6s-4.4-2-4.4-4.6ZM7.2 9.1c2.1.2 4.3-.5 5.6-1.7 1.3.8 2.6 1.1 4.1 1.1M4.5 21c.8-2.7 3.8-4.3 7.5-4.3s6.7 1.6 7.5 4.3"/></svg></span></button></div></div></header><div id="exerciseTools"><div id="exerciseMode" role="group" aria-label="Режим упражнения"><button type="button" id="writeMode" aria-pressed="true">Пропись</button><button type="button" id="pinyinMode" aria-pressed="false">Пиньинь</button><button type="button" id="sentenceMode" aria-pressed="false">Печать</button></div><div class="exerciseLinks"><button type="button" id="shuffle">⇄ Тест</button><button type="button" id="helpHanzi" aria-label="Инструкция" title="Инструкция">ⓘ</button></div></div><div class="tabs" id="tabs" aria-label="Категории"><button data-set="numbers">Цифры</button><button data-set="keys">Ключи</button><button data-set="lesson1" class="active">Урок 1</button><button data-set="lesson2">Урок 2</button><button data-set="lesson3">Урок 3</button><button data-set="lesson4">Урок 4</button><button data-set="lesson5">Урок 5</button><button data-set="lesson6">Урок 6</button><button data-set="lesson7">Урок 7</button><button data-set="coffee">Кофейня</button><button data-set="bonus">Бонус ✦</button></div><div id="bonusImport" hidden><span id="bonusNote"></span><label class="bonusLoad" for="bonusFile">↓ Загрузить рисунки</label><input id="bonusFile" type="file" accept=".json,application/json" hidden></div><div id="coffeeTabs" hidden>
@@ -787,6 +809,7 @@ function select(s,cardIndex=0){
  showBonusImport();
  if(s==="bonus")testing=false;
  paper.classList.toggle("bonus-paper",s==="bonus");
+ $("exerciseCard").classList.toggle("bonus-layout",s==="bonus");
  sentenceAudio.pause();
  $("sentencePanel").hidden=s!=="sentences";
  if(s==="sentences"){
