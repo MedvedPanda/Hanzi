@@ -7,7 +7,7 @@ import re
 import tarfile
 from pathlib import Path
 
-from render_audio import ROOT, INITIAL, PHRASES, COFFEE, tasks
+from render_audio import ROOT, INITIAL, PHRASES, COFFEE
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--glyph-tar", type=Path, help="hanzi-writer-data 2.0.1 npm tarball")
@@ -30,7 +30,6 @@ missing = set(chars) - set(glyphs)
 assert not missing, f"Rebuild glyph bundle: missing {sorted(missing)}"
 assert all(glyphs[c]["medians"] and len(glyphs[c]["medians"]) == len(glyphs[c]["strokes"]) for c in chars)
 paths = ["index.html", "offline-glyphs.json", "ARPHICPL.TXT"]
-paths += sorted({f"audio/{rel}.mp3" for _, rel, *_ in tasks()})
 files = []
 for path in paths:
     data = (ROOT / path).read_bytes()
